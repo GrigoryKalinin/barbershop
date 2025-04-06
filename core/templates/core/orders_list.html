@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/orders.css' %}">
+</head>
+<body>
+    <div class="orders-container">
+        {% for order in orders %}
+        <div class="order-card {% if order.status == 'отмененная' %}cancelled{% elif order.status == 'выполненная' %}completed{% elif order.status == 'подтвержденная' %}confirmed{% else %}new{% endif %}">
+            <div class="order-header">
+                <h3>Заказ #{{ order.id }}</h3>
+                <span class="order-status">{{ order.status }}</span>
+            </div>
+            <div class="order-body">
+                <p class="client-name"><strong>Клиент:</strong> {{ order.client_name }}</p>
+                              
+                <div class="services-list">
+                    <strong>Услуги:</strong>
+                    <ul>
+                        {% for service in order.services %}
+                        <li>{{ service }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <div class="order-footer">
+                <button class="btn btn-primary">Подробнее</button>
+                {% if order.status == 'новая' %}
+                <button class="btn btn-success">Подтвердить</button>
+                <button class="btn btn-danger">Отменить</button>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <script src="{% static 'js/test.js' %}"></script>
+</body>
+</html>
