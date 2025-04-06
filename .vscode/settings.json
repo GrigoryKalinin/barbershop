@@ -1,6 +1,5 @@
 {
     "git.autoRepositoryDetection": "subFolders",
-
     "python.languageServer": "Pylance",
     "python.analysis.typeCheckingMode": "off",
     "python.analysis.diagnosticMode": "openFilesOnly",
@@ -19,7 +18,6 @@
             "includeAllSymbols": true
         }
     ],
-      
     "[python]": {
         "editor.defaultFormatter": "ms-python.black-formatter"
     },
@@ -30,15 +28,13 @@
         "**/*.html": "html",
         "**/templates/*/*.html": "django-html",
         "**/templates/*/*/*.html": "django-html",
-        "**/templates/*": "django-txt",
+        "**/templates/*": "django-html",
         "**/requirements{/**,*}.{txt,in}": "pip-requirements"
     },
     "django.snippets.exclude": [
         "cms",
         "wagtail"
     ],
-
-
     "[django-html]": {
         "editor.defaultFormatter": "batisteo.vscode-django",
         "breadcrumbs.showClasses": true,
@@ -47,5 +43,14 @@
             "comments": true,
             "strings": true
         }
-    }
+    },
+    "python.linting.enabled": true,
+    "python.linting.pylintEnabled": true,
+    "python.linting.pylintArgs": [
+        "--load-plugins=pylint_django",
+        "--django-settings-module=django_proect.settings"
+    ],
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}"
+    ]
 }
