@@ -17,5 +17,12 @@ def orders_list(request):
     }
     return render(request, 'core/orders_list.html', context)
 
-def order_detail(request):
-    return render(request, 'core/order_detail.html')
+def order_detail(request, order_id: int):
+    try:
+        order = [o for o in orders if o["id"] == order_id][0]
+    except IndexError:
+        return HttpResponse(status=404)
+
+    context = {"title": f"Заказ №{order_id}", "order": order}
+
+    return render(request, "core/order_detail.html", context)

@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/orders.css' %}">
+</head>
+<body>
+    <div class="order-container">
+        <div class="order-card {% if order.status == 'отмененная' %}cancelled{% elif order.status == 'выполненная' %}completed{% elif order.status == 'подтвержденная' %}confirmed{% else %}new{% endif %}">
+            <div class="order-header">
+                <h3>Заказ #{{ order.id }}</h3>
+                <span class="order-status">{{ order.status }}</span>
+            </div>
+            <div class="order-body">
+                <p class="client-name"><strong>Клиент:</strong> {{ order.client_name }}</p>
+                <p class="order-date"><strong>Дата:</strong> {{ order.date }}</p>
+                <p class="master-info"><strong>Мастер:</strong>{{order.master_id}}</p>
+                <div class="services-list">
+                    <strong>Услуги:</strong>
+                    <ul>
+                        {% for service in order.services %}
+                        <li>{{ service }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

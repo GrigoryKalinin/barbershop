@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="{% static 'css/orders.css' %}">
+    <script src="{% static 'js/test.js' %}"></script>
 </head>
 <body>
     <div class="orders-container">
@@ -17,7 +18,6 @@
             </div>
             <div class="order-body">
                 <p class="client-name"><strong>Клиент:</strong> {{ order.client_name }}</p>
-                              
                 <div class="services-list">
                     <strong>Услуги:</strong>
                     <ul>
@@ -37,6 +37,5 @@
         </div>
         {% endfor %}
     </div>
-    <script src="{% static 'js/test.js' %}"></script>
 </body>
 </html>
