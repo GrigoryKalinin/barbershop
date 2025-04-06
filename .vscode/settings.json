@@ -24,8 +24,13 @@
     "emmet.includeLanguages": {
         "django-html": "html"
     },
+    "emmet.syntaxProfiles": {
+        "html": {
+          "filters": "html, django"
+        }
+      },
     "files.associations": {
-        "**/*.html": "html",
+        "*/*.html": "html",
         "**/templates/*/*.html": "django-html",
         "**/templates/*/*/*.html": "django-html",
         "**/templates/*": "django-html",
@@ -36,7 +41,7 @@
         "wagtail"
     ],
     "[django-html]": {
-        "editor.defaultFormatter": "batisteo.vscode-django",
+
         "breadcrumbs.showClasses": true,
         "editor.quickSuggestions": {
             "other": true,
@@ -52,5 +57,6 @@
     ],
     "python.analysis.extraPaths": [
         "${workspaceFolder}"
-    ]
+    ],
+    
 }
