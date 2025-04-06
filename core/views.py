@@ -5,8 +5,23 @@ from .data import *
 
 # Create your views here.
 def landing(request):
-    return HttpResponse("""<h1>Brutal</h1>
-                        <p>Тут будут мастера и услуги</p>""")
+    masters_html = "<h2>Наши мастера:</h2><ul>"
+    for master in masters:
+        masters_html += f"<li>{master['name']}</li>"
+    masters_html += "</ul>"
+
+    services_html = "<h2>Наши услуги:</h2><ul>"
+    for service in services:
+        services_html += f"<li>{service}</li>"
+    services_html += "</ul>"
+
+    html_content = f"""
+    <h1>Brutal</h1>
+    {masters_html}
+    {services_html}
+    """
+    
+    return HttpResponse(html_content)
 
 def thanks(request):
     return render(request, 'core/thanks.html')
