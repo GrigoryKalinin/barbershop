@@ -1,15 +1,5 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="{% static 'css/orders.css' %}">
-    <script src="{% static 'js/test.js' %}"></script>
-</head>
-<body>
-    <div class="orders-container">
+{% extends 'landing.html' %}
+{% block content %}
         {% for order in orders %}
         <div class="order-card {% if order.status == 'отмененная' %}cancelled{% elif order.status == 'выполненная' %}completed{% elif order.status == 'подтвержденная' %}confirmed{% else %}new{% endif %}">
             <div class="order-header">
@@ -35,7 +25,5 @@
                 {% endif %}
             </div>
         </div>
-        {% endfor %}
-    </div>
-</body>
-</html>
+        {% endfor %}>
+{% endblock content %}
