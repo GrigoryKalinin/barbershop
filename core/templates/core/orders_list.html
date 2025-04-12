@@ -1,5 +1,5 @@
-{% extends 'landing.html' %}
-{% block content %}
+{% extends 'base.html' %}
+    {% block content %}
         {% for order in orders %}
         <div class="order-card {% if order.status == 'отмененная' %}cancelled{% elif order.status == 'выполненная' %}completed{% elif order.status == 'подтвержденная' %}confirmed{% else %}new{% endif %}">
             <div class="order-header">
@@ -26,4 +26,4 @@
             </div>
         </div>
         {% endfor %}>
-{% endblock content %}
+    {% endblock content %}

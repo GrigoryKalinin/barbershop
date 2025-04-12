@@ -1,4 +1,4 @@
-{% extends 'landing.html' %}
+{% extends 'base.html' %}
     {% block content %}
         <div class="order-card {% if order.status == 'отмененная' %}cancelled{% elif order.status == 'выполненная' %}completed{% elif order.status == 'подтвержденная' %}confirmed{% else %}new{% endif %}">
             <div class="order-header">
