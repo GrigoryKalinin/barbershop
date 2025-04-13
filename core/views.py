@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from .data import *
+from django.contrib.auth.decorators import login_required
 
 
 # Create your views here.
@@ -15,11 +16,13 @@ def landing(request):
 def thanks(request):
     return render(request, 'core/thanks.html', {'title': 'Спасибо за заказ!'})
 
+@login_required
 def orders_list(request):  
     return render(request, 'core/orders_list.html', {
         'orders': orders, 'title': 'Список заказов'
     })
 
+@login_required
 def order_detail(request, order_id: int):
     try:
         order = [o for o in orders if o["id"] == order_id][0]

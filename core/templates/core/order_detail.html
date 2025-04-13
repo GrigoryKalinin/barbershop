@@ -15,4 +15,5 @@
                         {% for service in order.services %}
                         <li>{{ service }}</li>
                         {% endfor %}
+                        <a href="{% url 'orders_list' %}">К списку заказов</a>
     {% endblock content %}
