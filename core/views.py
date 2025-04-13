@@ -5,7 +5,7 @@ from .data import *
 
 # Create your views here.
 def landing(request):
-    return render(request, 'core/landing.html')
+    return render(request, 'core/landing.html', {'title': 'Бруталь'})
 
 def thanks(request):
     return render(request, 'core/thanks.html', {'title': 'Спасибо за заказ!'})
