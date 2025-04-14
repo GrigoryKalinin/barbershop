@@ -1,0 +1,112 @@
+/* блок с логотипом и меню */
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  z-index: 100;
+}
+
+.nav-bar ul {
+  list-style: none;
+  display: flex;
+}
+
+.nav-bar ul li {
+  margin-left: 30px;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+/* Гамбургер меню */
+.mobile-menu {
+  display: none;
+  width: 30px;
+  height: 20px;
+  position: relative;
+  z-index: 101;
+  cursor: pointer;
+}
+
+.mobile-menu span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #fff;
+  position: absolute;
+  background: #fff;
+  opacity: 1;
+  left: 0;
+  transform: rotate(0deg);
+  transition: 0.25s ease-in-out;
+}
+
+/* Стили для трех линий */
+.mobile-menu span:nth-child(1) {
+  top: 0;
+}
+.mobile-menu span:nth-child(2),
+.mobile-menu span:nth-child(3) {
+  top: 9px;
+}
+
+.mobile-menu span:nth-child(4) {
+  top: 18px;
+}
+
+/* Анимация для открытия и закрытия меню */
+.mobile-menu.active span:nth-child(1){
+  top: 9px;
+  width: 0%;
+  left: 50%;
+}
+
+.mobile-menu.active span:nth-child(2) {
+  transform: rotate(45deg);
+}
+
+.mobile-menu.active span:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+.mobile-menu.active span:nth-child(4) {
+    top: 9px;
+    width: 0%;
+    left: 50%;
+  }
+
+/* Мобильное меню */
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 70%;
+  height: 100vh;
+  background-color: #000;
+  padding: 80px 30px 30px;
+  transition: right 0.3s ease-in-out;
+  z-index: 100;
+}
+
+.mobile-nav.active {
+  right: 0;
+}
+
+.mobile-nav ul {
+  list-style: none;
+}
+.mobile-nav ul li {
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+/* Медиа-запрос для мобильных устройств */
+@media (max-width: 768px) {
+    .nav-bar {
+      display: none; 
+    }
+  
+    .mobile-menu {
+      display: block; 
+    }
+  }
