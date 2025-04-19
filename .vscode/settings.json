@@ -24,24 +24,23 @@
     "emmet.includeLanguages": {
         "django-html": "html"
     },
-    "emmet.syntaxProfiles": {
-        "html": {
-          "filters": "html, django"
-        }
-      },
+    // "emmet.syntaxProfiles": {
+    //     "html": {
+    //       "filters": "html, django"
+    //     }
+    //   },
     "files.associations": {
-        "*/*.html": "html",
+        "**/*.html": "html",
         "**/templates/*/*.html": "django-html",
         "**/templates/*/*/*.html": "django-html",
         "**/templates/*": "django-html",
         "**/requirements{/**,*}.{txt,in}": "pip-requirements"
     },
-    "django.snippets.exclude": [
-        "cms",
-        "wagtail"
-    ],
+    // "django.snippets.exclude": [
+    //     "cms",
+    //     "wagtail"
+    // ],
     "[django-html]": {
-
         "breadcrumbs.showClasses": true,
         "editor.quickSuggestions": {
             "other": true,

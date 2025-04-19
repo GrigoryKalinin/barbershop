@@ -4,11 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{title|default:"Бруталь"}}</title>
-    <link rel="icon" href="{% static 'images/logo_1.png' %}">
-    {% block styles %}
+    <title>
+        {% block title%}
+        {% endblock title %}
+    </title>
+    <link rel="icon" href="{% static 'images/logo.png' %}">
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Lora&family=Montserrat+Alternates:wght@600&display=swap" rel="stylesheet">
+
+    {% block styles %}
     {% endblock styles %}
+
     {% block extra_head %}
     {% endblock extra_head %}
 </head>

@@ -1,15 +1,15 @@
 {% load static %}
 <link rel="stylesheet" href="{% static 'css/block_anchor.css' %}" />
+
 <div class="logo">
-  <!-- <img
-    src="{% static 'images/logo_4.png' %}"
+  <img
+    src="{% static 'images/logo.png' %}"
     alt=""
-    width="50"
-    height="50"
-    class="d-inline-block align-text-top me-2"
-  /> -->
-  БРУТАЛЬ
+  /> 
+  <div class="vertical-divider"></div>
+  <a href="{% url 'landing' %}">БРУТАЛЬ</a>
 </div>
+
 <nav class="nav-bar">
   <ul>
     <li><a href="#about">О нас</a></li>
@@ -24,6 +24,7 @@
   <span></span>
   <span></span>
 </div>
+
 <nav class="mobile-nav">
   <ul>
     <li><a href="#about">О нас</a></li>
