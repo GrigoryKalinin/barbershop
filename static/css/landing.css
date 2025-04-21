@@ -1,0 +1,236 @@
+/* Секция названиие */
+.banner {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: var(--tertiary-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0.3;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+/* Секция о нас */
+.about {
+  padding: 100px 150px;
+  text-align: center;
+  background-color: var(--accent-color);
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  flex-direction: row; /* Контент слева, изображение справа */
+}
+
+.about-text {
+  flex: 1;
+  text-align: left;
+}
+
+.about-image {
+  flex: 1;
+  height: 500px;
+  background-color: var(--accent-color);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Секция услуги */
+.services {
+  padding: 100px 150px;
+  text-align: left;
+  background-color: var(--tertiary-color);
+}
+
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.services-card {
+  background-color: var(--accent-color);
+  padding: 40px 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.services-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Секция мастеров */
+.masters {
+  padding: 100px 150px;
+  text-align: left;
+  background-color: var(--accent-color);
+}
+
+.masters-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.masters-card {
+  background-color: var(--tertiary-color);
+  padding: 40px 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.masters-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Секция бронирования */
+.booking {
+  padding: 80px 20px;
+  text-align: center;
+  background-color: var(--tertiary-color);
+}
+
+.booking button {
+  padding: 15px 40px;
+  background-color: #fff;
+  color: #000;
+  border: none;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.booking button:hover {
+  background-color: var(--light-text);
+}
+
+/* Секция подвала */
+.footer-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 50px;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-column {
+  flex: 0 1 auto;
+  padding: 0 20px;
+  margin-bottom: 50px 50px;
+}
+
+.footer-links h4 {
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.footer-links ul {
+  list-style: none;
+}
+
+.footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.copyright {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+  color: var(--light-text);
+}
+
+/* Общие адаптивные стили */
+
+@media (max-width: 768px) {
+  .about,
+  .services,
+  .masters {
+    padding: 60px 30px;
+  }
+
+  .about-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .about-text {
+    text-align: center;
+  }
+
+  .about-image {
+    width: 100%;
+    height: 300px;
+  }
+
+  .footer-column {
+    flex: 0 0 100%;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .services-container,
+  .masters-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-column iframe {
+    width: 100%;
+    max-width: 350px;
+    height: 350px;
+  }
+}
+
+@media (max-width: 576px) {
+  .about-image {
+    display: none;
+  }
+
+  .services-container,
+  .masters-container {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-content {
+    padding: 0 15px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-column iframe {
+    width: 100%;
+    height: 250px;
+  }
+}

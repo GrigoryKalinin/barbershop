@@ -1,60 +1,108 @@
 {% extends 'base.html' %} 
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/landing.css' %}">
+{% endblock styles %}
+
 {% block content %}
-      <section id="about">
-        <h2>О нас</h2>
-        <p>
-          Бруталь — это современное прочтение классического барбершопа. Мы
-          сочетаем традиционные техники с актуальными стилями, чтобы создать ваш
-          идеальный образ. Наши опытные барберы — мастера своего дела,
-          предлагающие точные стрижки, бритье опасной бритвой и уход за бородой,
-          а так же релаксирующие процедуры
-        </p>
-        <p>
-          Посетите наш барбершоп и ощутите идеальное сочетание традиционного
-          подхода и современного стиля.
-        </p>
-      </section>
+<section class="banner">
+  <img src="{% static "images/2.png"%} " alt="БРУТАЛЬ" class="banner-image" />
+  <div class="banner-content">
+    <h1>Бруталь</h1>
+    <p>
+      Традиционный барберинг с современным подходом. У нас вы можете расслабиться, пообщаться и привести себя в порядок.
+    </p>
+  </div>
+</section>
 
-      <section id="services">
-        <h2>Наши услуги</h2>
-        <div>
-          {% for service in services %}
-          <div>
-            <h5>{{ service }}</h5>
-            <p>тут будет информация на каждую услугу</p>
-          </div>
-          {% endfor %}
-        </div>
-      </section>
+<section class="about" id="about">
+    <div class="about-container">
+    <div class="about-text">
+      <h2>О нас</h2>
+      <p>
+        Бруталь — это современное прочтение классического барбершопа. Мы сочетаем
+        традиционные техники с актуальными стилями, чтобы создать ваш идеальный
+        образ. Наши опытные барберы — мастера своего дела, предлагающие точные
+        стрижки, бритье опасной бритвой и уход за бородой, а так же релаксирующие
+        процедуры
+      </p>
+      <p>
+        Посетите наш барбершоп и ощутите идеальное сочетание традиционного подхода и
+        современного стиля.
+      </p>
+    </div>
+    <div class="about-image" style="background-image: url({% static 'images/logo.png' %});"></div>
+  </div>
+</section>
 
-      <section id="masters">
-        <h2>Наши мастера</h2>
-        <div>
-          {% for master in masters %}
-          <div>
-            <div>
-              <h5>{{ master.name }}</h5>
-              {% endfor %}
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="booking">
-        <h2>Готовы преобразиться?</h2>
-        <p>Получите 20% скидку на первое посещение!</p>
-        <button>Записаться</button>
-      </section>
-{% endblock content %}
+<section class= 'services' id="services">
+  <h2>Услуги</h2>
+  <div class="services-container">
+    {% for service in services %}
+      <div class='services-card'>
+      <h3>{{ service }}</h3>
+      <p>тут будет информация на каждую услугу</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class='masters' id="masters">
+  <h2>Мастера</h2>
+  <div class="masters-container">
+    {% for master in masters %}
+    <div class="masters-card">
+      <h3>{{ master.name }}</h3>
+      <p>Тут будет информация о мастере</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class='booking' id="booking">
+  <h2>Готовы преобразиться?</h2>
+  <p>Получите 20% скидку на первое посещение!</p>
+  <button>Записаться</button>
+</section>
+{% endblock content %} 
+
 {% block footer %}
-        <div>
-          <iframe
-            src="https://yandex.ru/map-widget/v1/?um=constructor%3A8df64d2bc1f3cf6a3f5e6a1decf3c9d83634d3ca140670d91685aa7ef901bbd1&amp;source=constructor"
-            width="519"
-            height="507"
-            frameborder="0"
-          ></iframe>
-        </div>
+<div class='footer-content'>
+  <div class='footer-column'>
+    <div class='footer-links'>
+      <h4>Контакты</h4>
+      <ul>
+        <li>Пермь, ул. Юрша, 86</li>
+        <li>+7 (919) 485-26-36</li>
+        <li>info@brutal.ru</li>
+        <li>Ежедневно 10:00 - 21:00</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class='footer-column'>
+  <iframe
+    src="https://yandex.ru/map-widget/v1/?um=constructor%3A8df64d2bc1f3cf6a3f5e6a1decf3c9d83634d3ca140670d91685aa7ef901bbd1&amp;source=constructor"
+    width="519"
+    height="507"
+    frameborder="0"
+  ></iframe>
+  </div>
+</div>
+
+<div class="copyright">
+  © {% now 'Y' %} Бруталь. Все права защищены.
+</div>
 {% endblock footer %}
-
-
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+</body>
+</html>
