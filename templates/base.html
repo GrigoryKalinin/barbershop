@@ -18,21 +18,21 @@
     {% endblock extra_head %}
 </head>
 <body>
-    <div class="container">
-        <header>
+    <header>
             {% block header %}
             {% include 'block_anchor.html' %}
             {% endblock header %}
-        </header>
-        <main>
-            {% block content %}
-            {% endblock %}
-        </main>
-        <footer>
-            {% block footer %}
-            {% endblock footer %}
-        </footer>
-    </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer>
+        {% block footer %}
+        {% endblock footer %}
+    </footer>
+    
     {% block script %}
     {% endblock script %}
 </body>
