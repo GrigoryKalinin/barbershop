@@ -1,29 +1,37 @@
-{% extends 'base.html' %}
-    {% block content %}
-        {% for order in orders %}
-        <div class="order-card {% if order.status == 'отмененная' %}cancelled{% elif order.status == 'выполненная' %}completed{% elif order.status == 'подтвержденная' %}confirmed{% else %}new{% endif %}">
-            <div class="order-header">
-                <h3>Заказ #{{ order.id }}</h3>
-                <span class="order-status">{{ order.status }}</span>
+{% extends 'base_admin.html' %} 
+
+{% block content %}
+<div class="row justify-content-center mt-3 mb-3">
+    <div class="col-auto text-center">
+        <span class='badge bg-secondary'>Всего заявок: {{orders|length}}</span>
+    </div>
+</div>
+
+<div class='row px-4'>
+    {% for order in orders %}
+    <div class="col-12 col-md-4 col-lg-3 mb-4 d-flex">
+        <div class="card" style="width: 100%">
+            <div class="card-body ">
+                <h5 class="card-title">Заявка №{{order.id}}</h5>
             </div>
-            <div class="order-body">
-                <p class="client-name"><strong>Клиент:</strong> {{ order.client_name }}</p>
-                <div class="services-list">
-                    <strong>Услуги:</strong>
+            <ul class="list-group list-group-flush h-100">
+                <li class="list-group-item">Имя: {{order.client_name}}</li>
+                <li class="list-group-item">Дата: {{order.date}}</li>
+                <li class="list-group-item">Статус: {{order.status}}</li>
+                <li class="list-group-item">
                     <ul>
                         {% for service in order.services %}
                         <li>{{ service }}</li>
                         {% endfor %}
                     </ul>
-                </div>
-            </div>
-            <div class="order-footer">
-                <button class="btn btn-primary">Подробнее</button>
-                {% if order.status == 'новая' %}
-                <button class="btn btn-success">Подтвердить</button>
-                <button class="btn btn-danger">Отменить</button>
-                {% endif %}
+                </li>
+            </ul>
+            <div class="card-footer mt-auto">
+                <a href="{% url 'order_detail' order.id %}" class="btn btn-secondary">Подробно</a>
             </div>
         </div>
-        {% endfor %}>
-    {% endblock content %}
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock content %}

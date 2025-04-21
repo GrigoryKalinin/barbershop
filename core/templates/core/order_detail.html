@@ -1,19 +1,29 @@
-{% extends 'base.html' %}
-    {% block content %}
-        <div class="order-card {% if order.status == 'отмененная' %}cancelled{% elif order.status == 'выполненная' %}completed{% elif order.status == 'подтвержденная' %}confirmed{% else %}new{% endif %}">
-            <div class="order-header">
-                <h3>Заказ #{{ order.id }}</h3>
-                <span class="order-status">{{ order.status }}</span>
-            </div>
-            <div class="order-body">
-                <p class="client-name"><strong>Клиент:</strong> {{ order.client_name }}</p>
-                <p class="order-date"><strong>Дата:</strong> {{ order.date }}</p>
-                <p class="master-info"><strong>Мастер:</strong>{{order.master_id}}</p>
-                <div class="services-list">
-                    <strong>Услуги:</strong>
-                    <ul>
-                        {% for service in order.services %}
-                        <li>{{ service }}</li>
-                        {% endfor %}
-                        <a href="{% url 'orders_list' %}">К списку заказов</a>
-    {% endblock content %}
+{% extends 'base_admin.html' %} 
+
+{% block content %}
+<div class="container mt-5 col-md-8">
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">{{title}}</h5>
+    </div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item">Имя: {{order.client_name}}</li>
+      <li class="list-group-item">Дата: {{order.date}}</li>
+      <li class="list-group-item">Статус: {{order.status}}</li>
+      <li class="list-group-item">Мастер с ID: {{order.master_id}}</li>
+      <li class="list-group-item">
+        <ul>
+          {% for service in order.services %}
+          <li>{{ service }}</li>
+          {% endfor %}
+        </ul>
+      </li>
+    </ul>
+    <div class="card-footer">
+      <a href="{% url 'orders_list' %}" class="btn btn-secondary"
+        >К списку заказов</a
+      >
+    </div>
+  </div>
+</div>
+{% endblock content %}
