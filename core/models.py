@@ -1,5 +1,6 @@
 from email.mime import image
 from os import name
+from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 
 class Order(models.Model):
@@ -41,3 +42,11 @@ class Service(models.Model):
     is_popular = models.BooleanField(default=False, verbose_name="Популярная услуга")
     image = models.ImageField(upload_to='services/', blank=True, verbose_name="Изображение")
 
+class Review(models.Model):
+    text = models.TextField(verbose_name="Отзыв")
+    client_name = models.CharField(max_length=100, blank=True, verbose_name="Имя клиента")
+    master = models.ForeignKey("Master", on_delete=models.CASCADE, verbose_name="Мастер")
+    photo = models.ImageField(upload_to='reviews/', blank=True, null=True, verbose_name="Фото")
+    create_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
+    rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)], default=5, verbose_name="Оценка")
+    is_published = models.BooleanField(default=False, verbose_name="Опубликован")
