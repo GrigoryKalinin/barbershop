@@ -1,3 +1,5 @@
+from email.mime import image
+from os import name
 from django.db import models
 
 class Order(models.Model):
@@ -21,3 +23,21 @@ class Order(models.Model):
     data_updated = models.DateTimeField(auto_now=True, verbose_name="Дата обновления")
     master = models.ForeignKey("Master", on_delete=models.SET_NULL, null=True, blank=True, verbose_name="Мастер")
     services = models.ManyToManyField("Service", related_name="orders", verbose_name="Услуги")
+
+class Master (models.Model):
+    name = models.CharField(max_length=150, verbose_name="Имя")
+    photo = models.ImageField(upload_to='masters/', blank=True, verbose_name='Фото')
+    phone = models.CharField(max_length=20, verbose_name="Телефон")
+    address = models.CharField(max_lenght=225, verbose_name="Адрес")
+    experience = models.PositiveIntegerField(verbose_name="Стаж работы", help_text="В годах")
+    services = models.ManyToManyField('Service', related_name='masters', verbose_name="Услуги")
+    is_active = models.BooleanField(default=True, verbose_name="Активен")
+
+class Service(models.Model):
+    name = models.CharField(max_length=200, verbose_name="Название")
+    sescription = models.TextField(blank=True, verbose_name="Описание")
+    price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Цена")
+    duration = models.PositiveIntegerField(verbose_name="Продолжительность", help_text="В минутах")
+    is_popular = models.BooleanField(default=False, verbose_name="Популярная услуга")
+    image = models.ImageField(upload_to='services/', blank=True, verbose_name="Изображение")
+
