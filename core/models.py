@@ -1,7 +1,9 @@
 from email.mime import image
 from os import name
+from time import timezone
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
+from django.utils import timezone
 
 class Order(models.Model):
 
@@ -21,9 +23,10 @@ class Order(models.Model):
     comment = models.TextField(blank=True, verbose_name="Комментарий")
     status = models.CharField(max_length=50, choices=STATUS_CHOICES, default="not_approved", verbose_name="Статус")
     date_created = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
-    data_updated = models.DateTimeField(auto_now=True, verbose_name="Дата обновления")
+    date_updated = models.DateTimeField(auto_now=True, verbose_name="Дата обновления")
     master = models.ForeignKey("Master", on_delete=models.SET_NULL, null=True, blank=True, verbose_name="Мастер")
     services = models.ManyToManyField("Service", related_name="orders", verbose_name="Услуги")
+    appointment_data = models.DateTimeField(default=timezone.now,verbose_name="Дата и время записи")
 
 class Master (models.Model):
     name = models.CharField(max_length=150, verbose_name="Имя")
