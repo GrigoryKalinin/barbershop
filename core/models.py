@@ -36,7 +36,7 @@ class Master (models.Model):
 
 class Service(models.Model):
     name = models.CharField(max_length=200, verbose_name="Название")
-    sescription = models.TextField(blank=True, verbose_name="Описание")
+    description = models.TextField(blank=True, verbose_name="Описание")
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Цена")
     duration = models.PositiveIntegerField(verbose_name="Продолжительность", help_text="В минутах")
     is_popular = models.BooleanField(default=False, verbose_name="Популярная услуга")
