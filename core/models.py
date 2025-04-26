@@ -28,6 +28,9 @@ class Order(models.Model):
     services = models.ManyToManyField("Service", related_name="orders", verbose_name="Услуги")
     appointment_data = models.DateTimeField(default=timezone.now,verbose_name="Дата и время записи")
 
+    def __str__(self):
+        return f'{self.client_name} - {self.phone}'
+
 class Master (models.Model):
     name = models.CharField(max_length=150, verbose_name="Имя")
     photo = models.ImageField(upload_to='masters/', blank=True, verbose_name='Фото')
@@ -37,6 +40,9 @@ class Master (models.Model):
     services = models.ManyToManyField('Service', related_name='masters', verbose_name="Услуги")
     is_active = models.BooleanField(default=True, verbose_name="Активен")
 
+    def __str__(self):
+        return f'{self.name} с опытом {self.experience} лет'
+
 class Service(models.Model):
     name = models.CharField(max_length=200, verbose_name="Название")
     description = models.TextField(blank=True, verbose_name="Описание")
@@ -44,6 +50,9 @@ class Service(models.Model):
     duration = models.PositiveIntegerField(verbose_name="Продолжительность", help_text="В минутах")
     is_popular = models.BooleanField(default=False, verbose_name="Популярная услуга")
     image = models.ImageField(upload_to='services/', blank=True, verbose_name="Изображение")
+
+    def __str__(self):
+        return f'{self.name} - {self.price} руб.'
 
 class Review(models.Model):
     text = models.TextField(verbose_name="Отзыв")
@@ -53,3 +62,6 @@ class Review(models.Model):
     create_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
     rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)], default=5, verbose_name="Оценка")
     is_published = models.BooleanField(default=False, verbose_name="Опубликован")
+
+    def __str__(self):
+        return f'Отзыв от {self.client_name} на услугу {self.master.name} c оценкой {self.rating}'

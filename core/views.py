@@ -2,14 +2,20 @@ from django.shortcuts import render
 from django.http import HttpResponse
 from .data import *
 from django.contrib.auth.decorators import login_required
+from .models import Master, Review, Service
 
 
 # Create your views here.
 def landing(request):
+    services = Service.objects.all()
+    masters = Master.objects.all()
+    reviews = Review.objects.all()
+
     context = {
         'title': 'Бруталь',
         'services': services,
         'masters': masters,
+        'reviews': reviews,
     }
     return render(request, 'core/landing.html', context)
 
