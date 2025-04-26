@@ -8,16 +8,20 @@
     </div>
     <ul class="list-group list-group-flush">
       <li class="list-group-item">Имя: {{order.client_name}}</li>
-      <li class="list-group-item">Дата: {{order.date}}</li>
-      <li class="list-group-item">Статус: {{order.status}}</li>
-      <li class="list-group-item">Мастер с ID: {{order.master_id}}</li>
+      <li class="list-group-item">Телефон: {{order.phone}}</li>
+      <li class="list-group-item">Комментарий: {{order.comment}}</li>
+      <li class="list-group-item">Статус: {{order.get_status_display}}</li>
+      <li class="list-group-item">Дата: {{order.date_created}}</li>
+      <li class="list-group-item">Дата обновления: {{order.date_updated}}</li>
+      <li class="list-group-item">Мастер: {{order.master}}</li>
       <li class="list-group-item">
         <ul>
-          {% for service in order.services %}
+          {% for service in order.services.all %}
           <li>{{ service }}</li>
           {% endfor %}
         </ul>
       </li>
+      <li class="list-group-item">Дата и время записи: {{order.appointment_data}}</li>
     </ul>
     <div class="card-footer">
       <a href="{% url 'orders_list' %}" class="btn btn-secondary"

@@ -16,11 +16,12 @@
             </div>
             <ul class="list-group list-group-flush h-100">
                 <li class="list-group-item">Имя: {{order.client_name}}</li>
-                <li class="list-group-item">Дата: {{order.date}}</li>
-                <li class="list-group-item">Статус: {{order.status}}</li>
+                <li class="list-group-item">Телефон: {{order.phone}}</li>
+                <li class="list-group-item">Статус: {{order.get_status_display}}</li>
+                <li class="list-group-item">Дата записи: {{order.appointment_data}}</li> 
                 <li class="list-group-item">
                     <ul>
-                        {% for service in order.services %}
+                        {% for service in order.services.all %}
                         <li>{{ service }}</li>
                         {% endfor %}
                     </ul>
