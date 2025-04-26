@@ -41,8 +41,9 @@
   <div class="services-container">
     {% for service in services %}
       <div class='services-card'>
-      <h3>{{ service }}</h3>
-      <p>тут будет информация на каждую услугу</p>
+      <h3>{{ service.name }}</h3>
+      <p>{{service.description}}</p>
+      <p>Цена {{service.price}} ₽</p>
     </div>
     {% endfor %}
   </div>
@@ -53,8 +54,24 @@
   <div class="masters-container">
     {% for master in masters %}
     <div class="masters-card">
+      {% if master.photo %}
+      <img src="{{ master.photo.url }}" alt="{{ master.name }}" class="master-photo">
+      {% endif %}
       <h3>{{ master.name }}</h3>
-      <p>Тут будет информация о мастере</p>
+      <p>Опыт работы: {{master.experience}} лет</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class= 'services' id="review">
+  <h2>Отзывы</h2>
+  <div class="services-container">
+    {% for review in reviews %}
+      <div class='services-card'>
+      <h3>{{ review.client_name }}</h3>
+      <p>{{review.text}}</p>
+      <p>Оценка: {{review.rating}}</p>
     </div>
     {% endfor %}
   </div>
