@@ -11,9 +11,11 @@
             <div class="d-flex w-100" role="search">
               <input
                 class="form-control me-2"
-                type="search"
-                placeholder="Поиск"
+                type="text"
+                placeholder="Введите текст для поиска"
                 aria-label="Поиск"
+                name="search"
+                value="{{ request.GET.search|default:''}}"
               />
               <button class="btn btn-secondary" type="submit">
                 Поиск
@@ -28,8 +30,13 @@
             type="checkbox"
             role="switch"
             id="searchPhone"
+            name="search_in"
+            value="phone"
+            {% if not request.GET.search_in or 'phone' in request.GET.search_in %}
             checked
+            {% endif %}
           />
+          <i class="bi bi-telephone me-1"></i>
           <label class="form-check-label" for="searchPhone">По телефону</label>
         </div>
         <div class="form-check form-switch">
@@ -38,8 +45,14 @@
             type="checkbox"
             role="switch"
             id="searchName"
+            name="search_in"
+            value="name"
+            {% if 'name' in request.GET.search_in %}
+            checked
+            {% endif %}
           />
-          <label class="form-check-label" for="searchName">По имени</label>
+          <label class="form-check-label" for="searchName">
+            <i class="bi bi-person me-1"></i>По имени</label>
         </div>
         <div class="form-check form-switch">
           <input
@@ -47,9 +60,14 @@
             type="checkbox"
             role="switch"
             id="searchComment"
+            name="search_in"
+            value="comment"
+            {% if 'comment' in request.GET.search_in %}
+            checked
+            {% endif %}
           />
-          <label class="form-check-label" for="searchComment"
-            >По комментарию</label
+          <label class="form-check-label" for="searchComment">
+            <i class="bi bi-chat me-1"></i>По комментарию</label
           >
         </div>
       </form>
