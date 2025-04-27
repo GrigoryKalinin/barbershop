@@ -1,38 +1,96 @@
-{% extends 'base_admin.html' %} 
+{% extends 'base_admin.html' %}
 
 {% block content %}
-<div class="row justify-content-center mt-3 mb-3">
-    <div class="col-auto text-center">
-        <span class='badge bg-secondary'>Всего заявок: {{orders|length}}</span>
-    </div>
-</div>
-
-<div class='row px-4'>
-    {% for order in orders %}
-    <div class="col-12 col-md-4 col-lg-3 mb-4 d-flex">
-        <div class="card" style="width: 100%">
-            <div class="card-body ">
-                <h5 class="card-title">Заявка №{{order.id}}</h5>
+<div class="container mt-4 px-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-6">
+      <form>
+        {% comment %} форма поиска {% endcomment %}
+        <nav class="navbar">
+          <div class="container-fluid">
+            <div class="d-flex w-100" role="search">
+              <input
+                class="form-control me-2"
+                type="search"
+                placeholder="Поиск"
+                aria-label="Поиск"
+              />
+              <button class="btn btn-secondary" type="submit">
+                Поиск
+              </button>
             </div>
-            <ul class="list-group list-group-flush h-100">
-                <li class="list-group-item">Имя: {{order.client_name}}</li>
-                <li class="list-group-item">Телефон: {{order.phone}}</li>
-                <li class="list-group-item">Статус: {{order.get_status_display}}</li>
-                <li class="list-group-item">Дата записи: {{order.appointment_data}}</li> 
-                <li class="list-group-item">
-                    <ul>
-                        {% for service in order.services.all %}
-                        <li>{{ service }}</li>
-                        {% endfor %}
-                    </ul>
-                </li>
-            </ul>
-            <div class="card-footer mt-auto">
-                <a href="{% url 'order_detail' order.id %}" class="btn btn-secondary">Подробно</a>
-            </div>
+          </div>
+        </nav>
+        {% comment %} Чекбоксы {% endcomment %}
+        <div class="form-check form-switch">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            role="switch"
+            id="searchPhone"
+            checked
+          />
+          <label class="form-check-label" for="searchPhone">По телефону</label>
         </div>
+        <div class="form-check form-switch">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            role="switch"
+            id="searchName"
+          />
+          <label class="form-check-label" for="searchName">По имени</label>
+        </div>
+        <div class="form-check form-switch">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            role="switch"
+            id="searchComment"
+          />
+          <label class="form-check-label" for="searchComment"
+            >По комментарию</label
+          >
+        </div>
+      </form>
     </div>
-    {% endfor %}
+  </div>
+
+  <div class="row justify-content-center mt-3 mb-3">
+    <div class="col-auto text-center">
+      <span class="badge bg-secondary">Всего заявок: {{orders|length}}</span>
+    </div>
+  </div>
 </div>
 
+<div class="row px-4 justify-content-center">
+  {% for order in orders %}
+  <div class="col-12 col-md-4 col-lg-3 mb-4 d-flex">
+    <div class="card" style="width: 100%">
+      <div class="card-body">
+        <h5 class="card-title">Заявка №{{order.id}}</h5>
+      </div>
+      <ul class="list-group list-group-flush h-100">
+        <li class="list-group-item">Имя: {{order.client_name}}</li>
+        <li class="list-group-item">Телефон: {{order.phone}}</li>
+        <li class="list-group-item">Комментарий: {{order.comment}}</li>
+        <li class="list-group-item">Статус: {{order.get_status_display}}</li>
+        <li class="list-group-item">Дата записи: {{order.appointment_data}}</li>
+        <li class="list-group-item">
+          <ul>
+            {% for service in order.services.all %}
+            <li>{{ service }}</li>
+            {% endfor %}
+          </ul>
+        </li>
+      </ul>
+      <div class="card-footer mt-auto">
+        <a href="{% url 'order_detail' order.id %}" class="btn btn-secondary"
+          >Подробно</a
+        >
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
 {% endblock content %}
