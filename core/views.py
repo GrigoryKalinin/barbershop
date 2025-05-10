@@ -7,7 +7,7 @@ from django.contrib.auth.decorators import login_required
 from .models import Master, Review, Service, Order
 from django.shortcuts import get_object_or_404
 from django.db.models import Q
-
+from .forms import ServiceForm
 
 # Create your views here.
 def landing(request):
@@ -67,3 +67,40 @@ def order_detail(request, order_id: int):
     context = {"title": f"Заказ №{order_id}", "order": order}
 
     return render(request, "core/order_detail.html", context)
+
+@login_required
+def service_create(request):
+    if request.method == "GET":
+        form = ServiceForm()
+        context = {
+            "title": "Создание услуги",
+            "form": form,
+        }
+        return render(request, "core/service_create.html", context)
+
+    elif request.method == "POST":
+        form = ServiceForm(request.POST)
+
+        # Если форма валидна:
+        if form.is_valid():
+            # Получаем данные из формы
+            name = form.cleaned_data.get("name")
+            description = form.cleaned_data.get("description")
+            price = form.cleaned_data.get("price")
+
+            # Создаем новую услугу
+            Service.objects.create(
+                name=name,
+                description=description,
+                price=price,
+            )
+
+            return HttpResponse(
+                f"Услуга {name} успешно создана!"
+            )
+        
+        context = {
+            "title": "Создание услуги",
+            "form": form,
+        }
+        return render(request, "core/service_create.html", context)
