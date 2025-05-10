@@ -66,7 +66,7 @@ class Service(models.Model):
     name = models.CharField(max_length=200, verbose_name="Название")
     description = models.TextField(blank=True, verbose_name="Описание")
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Цена")
-    duration = models.PositiveIntegerField(verbose_name="Продолжительность", help_text="В минутах")
+    duration = models.PositiveIntegerField(verbose_name="Продолжительность", help_text="В минутах", default=60)
     is_popular = models.BooleanField(default=False, verbose_name="Популярная услуга", db_index=True)
     image = models.ImageField(upload_to='services/', blank=True, verbose_name="Изображение")
 
