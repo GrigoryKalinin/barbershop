@@ -1,6 +1,7 @@
 from email.mime import image
 from os import name
 from time import timezone
+from django import db
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from django.utils import timezone
@@ -19,8 +20,8 @@ class Order(models.Model):
     ]
 
     client_name = models.CharField(max_length=100, verbose_name="Имя клиента")
-    phone = models.CharField(max_length=20, verbose_name="Телефон")
-    comment = models.TextField(blank=True, verbose_name="Комментарий")
+    phone = models.CharField(max_length=20, verbose_name="Телефон", db_index=True)
+    comment = models.TextField(blank=True, verbose_name="Комментарий", db_index=True)
     status = models.CharField(max_length=50, choices=STATUS_CHOICES, default="not_approved", verbose_name="Статус")
     date_created = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
     date_updated = models.DateTimeField(auto_now=True, verbose_name="Дата обновления")
@@ -31,6 +32,16 @@ class Order(models.Model):
     def __str__(self):
         return f'{self.client_name} - {self.phone}'
 
+    class Meta:
+        verbose_name = "Заказ"
+        verbose_name_plural = "Заказы"
+
+        indexes = [
+            models.Index(fields=['client_name', 'phone', 'comment',]),
+            models.Index(fields=['status', 'date_created']),
+        ]
+
+
 class Master (models.Model):
     name = models.CharField(max_length=150, verbose_name="Имя")
     photo = models.ImageField(upload_to='masters/', blank=True, verbose_name='Фото')
@@ -38,21 +49,33 @@ class Master (models.Model):
     address = models.CharField(max_length=255, verbose_name="Адрес")
     experience = models.PositiveIntegerField(verbose_name="Стаж работы", help_text="В годах")
     services = models.ManyToManyField('Service', related_name='masters', verbose_name="Услуги")
-    is_active = models.BooleanField(default=True, verbose_name="Активен")
+    is_active = models.BooleanField(default=True, verbose_name="Активен", db_index=True)
 
     def __str__(self):
         return f'{self.name} с опытом {self.experience} лет'
+    
+    class Meta:
+        verbose_name = "Мастер"
+        verbose_name_plural = "Мастера"
+
+        indexes = [
+            models.Index(fields=['name', 'is_active']),
+        ]
 
 class Service(models.Model):
     name = models.CharField(max_length=200, verbose_name="Название")
     description = models.TextField(blank=True, verbose_name="Описание")
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Цена")
     duration = models.PositiveIntegerField(verbose_name="Продолжительность", help_text="В минутах")
-    is_popular = models.BooleanField(default=False, verbose_name="Популярная услуга")
+    is_popular = models.BooleanField(default=False, verbose_name="Популярная услуга", db_index=True)
     image = models.ImageField(upload_to='services/', blank=True, verbose_name="Изображение")
 
     def __str__(self):
         return f'{self.name} - {self.price} руб.'
+
+    class Meta:
+        verbose_name = "Услуга"
+        verbose_name_plural = "Услуги"
 
 class Review(models.Model):
     text = models.TextField(verbose_name="Отзыв")
@@ -60,8 +83,16 @@ class Review(models.Model):
     master = models.ForeignKey("Master", on_delete=models.CASCADE, verbose_name="Мастер")
     photo = models.ImageField(upload_to='reviews/', blank=True, null=True, verbose_name="Фото")
     create_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
-    rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)], default=5, verbose_name="Оценка")
-    is_published = models.BooleanField(default=False, verbose_name="Опубликован")
+    rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)], default=5, verbose_name="Оценка", db_index=True)
+    is_published = models.BooleanField(default=False, verbose_name="Опубликован", db_index=True)
 
     def __str__(self):
         return f'Отзыв от {self.client_name} на услугу {self.master.name} c оценкой {self.rating}'
+
+    class Meta:
+        verbose_name = "Отзыв"
+        verbose_name_plural = "Отзывы"
+
+        indexes = [
+            models.Index(fields=['master', 'rating']),
+        ]
