@@ -1,10 +1,12 @@
+from calendar import c
 from re import search
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.http import HttpResponse
 from django.template.defaulttags import comment
 from .data import *
 from django.contrib.auth.decorators import login_required
 from .models import Master, Review, Service, Order
+from .forms import ReviewForm
 from django.shortcuts import get_object_or_404
 from django.db.models import Q
 from .forms import ServiceForm
@@ -104,3 +106,30 @@ def service_create(request):
             "form": form,
         }
         return render(request, "core/service_create.html", context)
+    
+def create_review(request):
+    if request.method == 'GET':
+        form = ReviewForm()
+        context = {
+            'title': 'Оставить отзыв',
+            'form': form,
+            'button_text': 'Отправить',
+        }
+        return render(request, 'core/review_form.html', context)
+    
+    elif request.method == 'POST':
+        form = ReviewForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            review = form.save(commit=False)
+            review.is_published = False
+            review.save()
+
+            return redirect('thanks')
+        
+        context = {
+            'title': 'Оставить отзыв',
+            'form': form,
+            'button_text': 'Отправить',
+        }
+        return render(request, 'core/review_form.html', context)
