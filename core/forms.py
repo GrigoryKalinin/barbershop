@@ -9,19 +9,12 @@ class ServiceForm(forms.Form):
         widget=forms.TextInput(
             attrs={"placeholder": "Введите название услуги", "class": "form-control"}
         ),
-        error_messages={
-            "required": "Пожалуйста, укажите название услуги",
-            "max_length": "Название услуги не должно превышать 150 символов",
-        },
     )
     description = forms.CharField(
         widget=forms.Textarea(
             attrs={"placeholder": "Введите описание услуги", "class": "form-control"}
         ),
         label="Описание услуги",
-        error_messages={
-            "required": "Пожалуйста, укажите описание услуги",
-        },
     )
     price = forms.IntegerField(
         min_value=1,
@@ -30,15 +23,10 @@ class ServiceForm(forms.Form):
         widget=forms.NumberInput(
             attrs={"placeholder": "Введите цену услуги", "class": "form-control"}
         ),
-        error_messages={
-            "required": "Пожалуйста, укажите стоимость услуги",
-            "invalid": "Введите корректную стоимость (например: 1500)",
-            "min_value": "Стоимость не может быть меньше 1",
-            "max_value": "Стоимость не может быть больше 5000",
-        },
     )
 
 class ReviewForm(forms.ModelForm):
+
     RATING_CHOICES = [
         (1, '1 - Ужасно'),
         (2, '2 - Плохо'),
@@ -46,6 +34,31 @@ class ReviewForm(forms.ModelForm):
         (4, '4 - Хорошо'),
         (5, '5 - Отлично'),
     ]
+
+    client_name = forms.CharField(
+        min_length=2,
+        max_length=100,
+        label='Имя клиента',
+        widget=forms.TextInput(
+            attrs={
+                'class': 'form-control',
+                'placeholder': 'Введите своё имя',
+            }
+        ),
+    )
+
+    text = forms.CharField(
+        min_length=10,
+        max_length=500,
+        label='Отзыв',
+        widget=forms.Textarea(
+            attrs={
+                'class': 'form-control',
+                'placeholder': 'Расскажите о своем посещении',
+                'rows': 4,
+            }
+        )
+    )
 
     rating = forms.ChoiceField(
         choices=RATING_CHOICES,
@@ -56,9 +69,6 @@ class ReviewForm(forms.ModelForm):
                 'class': 'form-select',
             }
         ),
-        error_messages={
-            'required': 'Пожалуйста, выберите оценку',
-        },
     )
 
     master = forms.ModelChoiceField(
@@ -69,28 +79,12 @@ class ReviewForm(forms.ModelForm):
                 'class': 'form-select',
             }
         ),
-        error_messages={
-            'required': 'Пожалуйста, выберите мастера',
-        }
     )
 
     class Meta:
         model = Review
         fields = ['client_name', 'text', 'rating', 'master', 'photo']
         widgets = {
-            'client_name': forms.TextInput(
-                attrs={
-                    'class': 'form-control',
-                    'placeholder': 'Введите ваше имя',
-                }
-            ),
-            'text': forms.Textarea(
-                attrs={
-                    'class': 'form-control',
-                    'placeholder': 'Расскажите о своем посещении',
-                    'rows': 4,
-                }
-            ),
             'photo': forms.FileInput(
                 attrs={
                     'class': 'form-control',
@@ -98,19 +92,11 @@ class ReviewForm(forms.ModelForm):
             ),
         }
 
-        error_messages = {
-            'client_name': {
-                'required': 'Введите ваше имя',
-                'max_length': 'Имя не должно превышать 100 символов',
-            },
-            'text': {
-                'required': 'Введите текст отзыва',
-            }
-        }
-
     def clean_rating(self):
         rating = self.cleaned_data.get('rating')
         return int(rating)
+    
+
 
 
 

@@ -79,7 +79,7 @@ class Service(models.Model):
 
 class Review(models.Model):
     text = models.TextField(verbose_name="Отзыв")
-    client_name = models.CharField(max_length=100, blank=True, verbose_name="Имя клиента")
+    client_name = models.CharField(max_length=100, verbose_name="Имя клиента")
     master = models.ForeignKey("Master", on_delete=models.CASCADE, verbose_name="Мастер")
     photo = models.ImageField(upload_to='reviews/', blank=True, null=True, verbose_name="Фото")
     create_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
