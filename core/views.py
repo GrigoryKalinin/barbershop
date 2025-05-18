@@ -14,8 +14,8 @@ from .forms import ServiceForm
 # Create your views here.
 def landing(request):
     services = Service.objects.all()
-    masters = Master.objects.all()
-    reviews = Review.objects.all()
+    masters = Master.objects.filter(is_active=True)
+    reviews = Review.objects.filter(is_published=True)
 
     context = {
         'title': 'Бруталь',

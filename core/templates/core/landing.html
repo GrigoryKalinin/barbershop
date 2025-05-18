@@ -64,11 +64,16 @@
   </div>
 </section>
 
-<section class= 'services' id="review">
+<section class= 'reviews' id="review">
   <h2>Отзывы</h2>
-  <div class="services-container">
+  <div class="reviews-container">
     {% for review in reviews %}
-      <div class='services-card'>
+    <div class='reviews-card'>
+      {% if review.photo %}
+      <div class="review-photo-container">
+      <img src="{{ review.photo.url }}" alt="{{ review.client_name }}" class="review-photo">
+    </div>
+      {% endif %}
       <h3>{{ review.client_name }}</h3>
       <p>{{review.text}}</p>
       <p>Мастер: {{review.master}}</p>
