@@ -9,5 +9,6 @@ urlpatterns = [
     path('orders/<int:order_id>/', views.order_detail, name='order_detail'),
     path('services/create/', views.service_create, name='service_create'),
     path('review/create/', views.create_review, name='create_review'),
+    path('master/<int:master_id>/', views.master_detail, name='master_detail'),
 ]
 

@@ -148,3 +148,16 @@ def create_review(request):
             'button_text': 'Отправить',
         }
         return render(request, 'core/review_form.html', context)
+
+def master_detail(request, master_id):
+    master = get_object_or_404(Master, id=master_id)
+
+    master_reviews = Review.objects.filter(master=master, is_published=True).order_by('-create_at')
+
+    context = {
+        "title": f"Мастер {master.name}",
+        "master": master,
+        'master_reviews': master_reviews,
+    }
+
+    return render(request, "core/master_detail.html", context)
