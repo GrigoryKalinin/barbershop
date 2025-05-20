@@ -1,7 +1,7 @@
 from calendar import c
 from re import search
 from django.shortcuts import redirect, render
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseRedirect
 from django.template.defaulttags import comment
 from .data import *
 from django.contrib.auth.decorators import login_required
@@ -26,7 +26,22 @@ def landing(request):
     return render(request, 'core/landing.html', context)
 
 def thanks(request):
-    return render(request, 'core/thanks.html', {'title': 'Спасибо за заказ!'})
+    thanks_type = request.GET.get('type', 'default')
+
+    if thanks_type == 'review':
+        title = 'Отзыв принят'
+        message = "Мы будем рады Вас видеть снова!"
+
+    else:
+        title = 'Заявка принята'
+        message = "Мы свяжемся с Вами в ближайшее время!"
+
+    context = {
+        'title': title,
+        'message': message,
+    }
+
+    return render(request, 'core/thanks.html', context)
 
 @login_required
 def orders_list(request):  
@@ -125,7 +140,7 @@ def create_review(request):
             review.is_published = False
             review.save()
 
-            return redirect('thanks')
+            return HttpResponseRedirect('/thanks/?type=review')
         
         context = {
             'title': 'Оставить отзыв',
