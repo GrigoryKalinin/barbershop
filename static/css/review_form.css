@@ -1,0 +1,19 @@
+/* Секция для рейтинга (звездочки) */
+.star-rating {
+    display: flex;
+    font-size: 1.5rem;
+    color: #ccc;
+}
+
+.star-rating i {
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.star-rating i.bi-star-fill {
+    color: #ffc107; /* Жёлтый цвет для заполненных звёзд */
+}
+
+.star-rating i:hover {
+    color: #ffc107;
+}
