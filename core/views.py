@@ -1,7 +1,7 @@
 from calendar import c
 from re import search
 from django.shortcuts import redirect, render
-from django.http import HttpResponse, HttpResponseRedirect
+from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
 from django.template.defaulttags import comment
 from .data import *
 from django.contrib.auth.decorators import login_required
@@ -161,3 +161,20 @@ def master_detail(request, master_id):
     }
 
     return render(request, "core/master_detail.html", context)
+
+def get_master_info(request):
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        master_id = request.GET.get('master_id')
+        if master_id:
+            try:
+                master = Master.objects.get(pk=master_id)
+                master_data = {
+                    'id': master.id,
+                    'experience': master.experience,
+                    'services': list(master.services.values('id', 'name', 'price')),
+                }
+                return JsonResponse({'success': True, 'master': master_data})
+            except Master.DoesNotExist:
+                return JsonResponse({'success': False, 'error': 'Мастер не найден'})
+        return JsonResponse({'success': False, 'error': 'Не указан ID мастера'})
+    return JsonResponse({'success': False, 'error': 'Недопустимый запрос'})

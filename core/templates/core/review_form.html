@@ -30,6 +30,9 @@
                                         <i class="bi bi-star" data-rating="5"></i>
                                         <input type="hidden" name="rating" id="rating" value="{{ field.value|default:'' }}">
                                     </div>
+                                
+                                
+                                
                                 {% else %}
                                     {{ field }}
                                 {% endif %}
@@ -62,4 +65,5 @@
 {% block script %}
 {{ block.super }}
 <script src="{% static 'js/review_form.js' %}"></script>
+<script src="{% static 'js/master_info.js' %}"></script>
 {% endblock script %}

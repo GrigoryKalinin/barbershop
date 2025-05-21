@@ -92,6 +92,10 @@ class ReviewForm(forms.ModelForm):
             ),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['master'].label_from_instance = lambda obj: obj.name
+
     def clean_rating(self):
         rating = self.cleaned_data.get('rating')
         return int(rating)
