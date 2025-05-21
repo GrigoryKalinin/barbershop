@@ -37,7 +37,7 @@ class ReviewForm(forms.ModelForm):
 
     client_name = forms.CharField(
         min_length=2,
-        max_length=100,
+        max_length=50,
         label='Имя клиента',
         widget=forms.TextInput(
             attrs={
@@ -45,6 +45,9 @@ class ReviewForm(forms.ModelForm):
                 'placeholder': 'Введите своё имя',
             }
         ),
+        error_messages={
+            'min_length': 'Имя клиента должно быть не менее 2 символов',
+        }
     )
 
     text = forms.CharField(
@@ -57,7 +60,10 @@ class ReviewForm(forms.ModelForm):
                 'placeholder': 'Расскажите о своем посещении',
                 'rows': 4,
             }
-        )
+        ),
+        error_messages={
+            'min_length': 'Отзыв должен быть не менее 10 символов',
+        }
     )
 
     rating = forms.ChoiceField(
