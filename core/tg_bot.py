@@ -4,10 +4,6 @@ import logging
 import asyncio
 from dotenv import load_dotenv
 
-load_dotenv()
-TG_BOT = os.getenv('TELEGRAM_TOKEN')
-TG_ID = os.getenv('TELEGRAM_CHAT_ID')
-
 logging.basicConfig(level=logging.INFO)
 
 async def send_tg_message(token, chat_id, message, parse_mode='Markdown'):
@@ -19,5 +15,3 @@ async def send_tg_message(token, chat_id, message, parse_mode='Markdown'):
         logging.error(f'Ошибка при отправке сообщения: {e}')
         raise
 
-if __name__ == "__main__":
-    asyncio.run(send_tg_message(TG_BOT, TG_ID, 'Hello, World!'))
