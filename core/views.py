@@ -124,7 +124,12 @@ def service_create(request):
     
 def create_review(request):
     if request.method == 'GET':
-        form = ReviewForm()
+        master_id = request.GET.get('master_id')
+        if master_id:
+            form = ReviewForm(initial={'master': master_id})
+        else:
+            form = ReviewForm()
+            
         context = {
             'title': 'Оставить отзыв',
             'form': form,
