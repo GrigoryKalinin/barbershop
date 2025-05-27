@@ -11,5 +11,6 @@ urlpatterns = [
     path('review/create/', views.create_review, name='create_review'),
     path('master/<int:master_id>/', views.master_detail, name='master_detail'),
     path('api/master-info/', views.get_master_info, name='get_master_info'),
+    path('order/create/', views.order_create, name='order_create'),
 ]
 

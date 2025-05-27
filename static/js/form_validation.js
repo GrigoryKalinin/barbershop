@@ -1,79 +1,90 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const form = document.getElementById('review-form');
-    if (form) {
+    const forms = document.querySelectorAll('form'); // Находим все формы на странице
+    forms.forEach(form => {
         form.addEventListener('submit', function(event) {
-            if (!validateReviewForm()) {
+            if (!validateForm(form)) {
                 event.preventDefault();
             }
         });
-    }
+    });
 });
 
 // Основная функция валидации формы
-function validateReviewForm() {
+function validateForm(form) {
     let isValid = true;
-   
+
     // Проверка имени клиента
-    const nameField = document.getElementById('id_client_name');
-    if (!nameField.value.trim()) {
+    const nameField = form.querySelector('[name="client_name"]');
+    if (nameField && !nameField.value.trim()) {
         showError(nameField, 'Пожалуйста, укажите ваше имя');
         isValid = false;
-    } else {
+    } else if (nameField) {
         clearError(nameField);
     }
-   
-    // Проверка текста отзыва
-    const textField = document.getElementById('id_text');
-    if (!textField.value.trim()) {
+
+    // Проверка телефона
+    const phoneField = form.querySelector('[name="phone"]');
+    if (phoneField && !phoneField.value.trim()) {
+        showError(phoneField, 'Пожалуйста, укажите ваш телефон');
+        isValid = false;
+    } else if (phoneField) {   
+        clearError(phoneField);
+    }
+
+    // Проверка текста отзыва 
+    const textField = form.querySelector('[name="text"]');
+    if (textField && !textField.value.trim()) {
         showError(textField, 'Пожалуйста, напишите текст отзыва');
         isValid = false;
-    } else {
+    } else if (textField) {
         clearError(textField);
     }
-   
-    // Проверка рейтинга
-    const ratingField = document.getElementById('rating');
-    if (!ratingField.value) {
-        showError(document.querySelector('.star-rating'), 'Пожалуйста, поставьте оценку');
+
+    // Проверка рейтинга (если есть)
+    const ratingField = form.querySelector('[name="rating"]');
+    if (ratingField && !ratingField.value) {
+        showError(form.querySelector('.star-rating'), 'Пожалуйста, поставьте оценку');
         isValid = false;
-    } else {
-        clearError(document.querySelector('.star-rating'));
+    } else if (ratingField) {
+        clearError(form.querySelector('.star-rating'));
     }
-   
+
     // Проверка выбора мастера
-    const masterField = document.getElementById('id_master');
-    if (!masterField.value) {
+    const masterField = form.querySelector('[name="master"]');
+    if (masterField && !masterField.value) {
         showError(masterField, 'Пожалуйста, выберите мастера');
         isValid = false;
-    } else {
+    } else if (masterField) {
         clearError(masterField);
     }
-   
+
+    // Проверка выбора услуги
+    const serviceField = form.querySelector('[name="services"]');
+    if (serviceField && !serviceField.value) {
+        showError(serviceField, 'Пожалуйста, выберите услугу');
+        isValid = false;
+    } else if (serviceField) {
+        clearError(serviceField);
+    }
+
     return isValid;
 }
 
 // Вспомогательные функции
 function showError(element, message) {
-    // Очищаем предыдущую ошибку
     clearError(element);
-   
-    // Создаем элемент с сообщением об ошибке
+
     const errorDiv = document.createElement('div');
     errorDiv.className = 'invalid-feedback d-block';
     errorDiv.textContent = message;
-   
-    // Добавляем класс is-invalid к элементу
+
     element.classList.add('is-invalid');
-   
-    // Вставляем сообщение об ошибке после элемента
     element.parentNode.appendChild(errorDiv);
 }
 
 function clearError(element) {
-    // Удаляем класс is-invalid
     element.classList.remove('is-invalid');
-   
-    // Находим и удаляем сообщение об ошибке
+
     const errorDiv = element.parentNode.querySelector('.invalid-feedback');
     if (errorDiv) {
         errorDiv.remove();

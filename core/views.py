@@ -6,10 +6,9 @@ from django.template.defaulttags import comment
 from .data import *
 from django.contrib.auth.decorators import login_required
 from .models import Master, Review, Service, Order
-from .forms import ReviewForm
 from django.shortcuts import get_object_or_404
 from django.db.models import Q
-from .forms import ServiceForm
+from .forms import ServiceForm, OrderForm, ReviewForm
 
 # Create your views here.
 def landing(request):
@@ -183,3 +182,34 @@ def get_master_info(request):
                 return JsonResponse({'success': False, 'error': 'Мастер не найден'})
         return JsonResponse({'success': False, 'error': 'Не указан ID мастера'})
     return JsonResponse({'success': False, 'error': 'Недопустимый запрос'})
+
+def order_create(request):
+    if request.method == 'GET':
+        master_id = request.GET.get('master_id')
+        if master_id:
+            form = OrderForm(initial={'master': master_id})
+        else:
+            form = OrderForm()
+        context = {
+            'title': 'Записаться',
+            'form': form,
+            'button_text': 'Записаться',
+        }
+        return render(request, 'core/order_form.html', context)
+    
+    elif request.method == 'POST':
+        form = OrderForm(request.POST)
+
+        if form.is_valid():
+            order = form.save(commit=False)
+            order.is_published = False
+            order.save()
+            return HttpResponseRedirect('/thanks/?type=order')
+        
+        context = {
+            'title': 'Записаться',
+            'form': form,
+            'button_text': 'Записаться',
+        }
+        return render(request, 'core/order_form.html', context)
+    

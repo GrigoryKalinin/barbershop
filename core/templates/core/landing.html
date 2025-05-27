@@ -88,12 +88,12 @@
 <section class='booking' id="booking">
   <h2>Готовы преобразиться?</h2>
   <p>Получите 20% скидку на первое посещение!</p>
-  <button>Записаться</button>
+  <button> <a href={% url 'order_create'%}>Записаться</a></button>
 </section>
 {% endblock content %} 
 
 {% block footer %}
-<div class='footer-content'>
+<div class='footer-content' id='contact'>
   <div class='footer-column'>
     <div class='footer-links'>
       <h4>Контакты</h4>

@@ -162,7 +162,7 @@
 .booking {
   padding: 80px 20px;
   text-align: center;
-  background-color: var(--tertiary-color);
+  background-color: var(--accent-color);
 }
 
 .booking button {
@@ -180,8 +180,21 @@
   z-index: 2;
 }
 
-.booking button:hover {
+/* Добавляем подчёркивание при наведении */
+.booking button::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
   background-color: var(--light-text);
+  transition: width 0.3s ease-in-out;
+}
+
+.booking button:hover::after {
+  width: calc(100% - 80px); /* Учитываем padding кнопки */
 }
 
 /* Секция подвала */
@@ -192,6 +205,7 @@
   margin-bottom: 50px;
   gap: 40px;
   flex-wrap: wrap;
+  background-color: var(--tertiary-color);
 }
 
 .footer-column {

@@ -1,5 +1,5 @@
 from django import forms
-from core.models import Review, Master
+from core.models import Review, Master, Order
 
 
 class ServiceForm(forms.Form):
@@ -46,7 +46,7 @@ class ReviewForm(forms.ModelForm):
             }
         ),
         error_messages={
-            'min_length': 'Имя клиента должно быть не менее 2 символов',
+            'min_length': 'Имя клиента быть не менее 2 символов',
         }
     )
 
@@ -107,7 +107,59 @@ class ReviewForm(forms.ModelForm):
         return int(rating)
     
 
+class OrderForm(forms.ModelForm):
+    client_name = forms.CharField(
+        min_length=2,
+        max_length=50,
+        label='Ваше имя',
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Введите имя',
+        }),
+        error_messages={
+            'min_length': 'Имя должно быть не менее 2 символов',
+        }
+    )
 
+    phone = forms.CharField(
+        max_length=12,
+        label='Ваш телефон',
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Введите номер телефона',
+            'type': 'tel',
+            'pattern': '[0-9]+',
+        }),
+        error_messages={
+            'invalid': 'Введите корректный номер телефона (только цифры).',
+        },
+    )
 
+    comment = forms.CharField(
+        required=False,
+        label='Комментарий',
+        widget=forms.Textarea(attrs={
+            'class': 'form-control',
+            'placeholder': 'Введите комментарий (необязательно)',
+            'rows': 1,
+        })
+    )
 
+    class Meta:
+        model = Order
+        fields = ['client_name', 'phone', 'comment', 'master', 'services', 'appointment_data']
+        widgets = {
+            'master': forms.Select(attrs={'class': 'form-control'}),
+            'services': forms.SelectMultiple(attrs={'class': 'form-control'}),
+            'appointment_data': forms.DateTimeInput(attrs={
+                'class': 'form-control',
+                'type': 'datetime-local',
+            }),
+        }
+
+    def clean_phone(self):
+        phone = self.cleaned_data.get('phone')
+        if not phone.isdigit():
+            raise forms.ValidationError('Номер телефона должен содержать только цифры.')
+        return phone
 
