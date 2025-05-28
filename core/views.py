@@ -213,3 +213,13 @@ def order_create(request):
         }
         return render(request, 'core/order_form.html', context)
     
+
+def get_services_by_master(request, master_id):
+    if request.method == 'GET':
+        try:
+            services = Service.objects.filter(masters__id=master_id).values('id', 'name', 'price', 'duration')
+            return JsonResponse(list(services), safe=False)
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=400)
+    return JsonResponse({'error': 'Invalid request method'}, status=405)
+

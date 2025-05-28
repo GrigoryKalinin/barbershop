@@ -122,13 +122,11 @@ class OrderForm(forms.ModelForm):
     )
 
     phone = forms.CharField(
-        max_length=12,
+        max_length=18,  # +7 (999) 999-99-99
         label='Ваш телефон',
         widget=forms.TextInput(attrs={
             'class': 'form-control',
-            'placeholder': 'Введите номер телефона',
-            'type': 'tel',
-            'pattern': '[0-9]+',
+            'placeholder': '+7(___)___-__-__',
         }),
         error_messages={
             'invalid': 'Введите корректный номер телефона (только цифры).',
@@ -150,16 +148,22 @@ class OrderForm(forms.ModelForm):
         fields = ['client_name', 'phone', 'comment', 'master', 'services', 'appointment_data']
         widgets = {
             'master': forms.Select(attrs={'class': 'form-control'}),
-            'services': forms.SelectMultiple(attrs={'class': 'form-control'}),
+            'services': forms.CheckboxSelectMultiple(attrs={'class': 'form-check-input'}),
             'appointment_data': forms.DateTimeInput(attrs={
                 'class': 'form-control',
                 'type': 'datetime-local',
             }),
         }
 
+
     def clean_phone(self):
         phone = self.cleaned_data.get('phone')
-        if not phone.isdigit():
-            raise forms.ValidationError('Номер телефона должен содержать только цифры.')
+        cleaned_phone = ''.join(filter(str.isdigit, phone))
+        if len(cleaned_phone) != 11:
+            raise forms.ValidationError('Номер телефона должен содержать 11 цифр.')
         return phone
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['master'].label_from_instance = lambda obj: obj.name
 

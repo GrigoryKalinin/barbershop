@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const forms = document.querySelectorAll('form'); // Находим все формы на странице
+    const forms = document.querySelectorAll('form');
     forms.forEach(form => {
         form.addEventListener('submit', function(event) {
             if (!validateForm(form)) {
@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Основная функция валидации формы
 function validateForm(form) {
     let isValid = true;
 
@@ -24,10 +23,10 @@ function validateForm(form) {
 
     // Проверка телефона
     const phoneField = form.querySelector('[name="phone"]');
-    if (phoneField && !phoneField.value.trim()) {
-        showError(phoneField, 'Пожалуйста, укажите ваш телефон');
+    if (phoneField && (!phoneField.value.trim() || phoneField.value.includes('_'))) {
+        showError(phoneField, 'Пожалуйста, введите корректный номер телефона');
         isValid = false;
-    } else if (phoneField) {   
+    } else if (phoneField) {
         clearError(phoneField);
     }
 
@@ -40,7 +39,7 @@ function validateForm(form) {
         clearError(textField);
     }
 
-    // Проверка рейтинга (если есть)
+    // Проверка рейтинга
     const ratingField = form.querySelector('[name="rating"]');
     if (ratingField && !ratingField.value) {
         showError(form.querySelector('.star-rating'), 'Пожалуйста, поставьте оценку');
@@ -59,32 +58,38 @@ function validateForm(form) {
     }
 
     // Проверка выбора услуги
-    const serviceField = form.querySelector('[name="services"]');
-    if (serviceField && !serviceField.value) {
-        showError(serviceField, 'Пожалуйста, выберите услугу');
-        isValid = false;
-    } else if (serviceField) {
-        clearError(serviceField);
+    const servicesContainer = form.querySelector('#services-container');
+    if (servicesContainer) {
+        const checkedServices = servicesContainer.querySelectorAll('input[type="checkbox"][name="services"]:checked');
+        if (checkedServices.length === 0) {
+            showError(servicesContainer, 'Пожалуйста, выберите хотя бы одну услугу');
+            isValid = false;
+        } else {
+            clearError(servicesContainer);
+        }
     }
 
     return isValid;
 }
 
-// Вспомогательные функции
 function showError(element, message) {
     clearError(element);
-
+    
     const errorDiv = document.createElement('div');
     errorDiv.className = 'invalid-feedback d-block';
     errorDiv.textContent = message;
 
-    element.classList.add('is-invalid');
-    element.parentNode.appendChild(errorDiv);
+    if (element.id === 'services-container') {
+        element.classList.add('is-invalid');
+        element.parentNode.appendChild(errorDiv);
+    } else {
+        element.classList.add('is-invalid');
+        element.parentNode.appendChild(errorDiv);
+    }
 }
 
 function clearError(element) {
     element.classList.remove('is-invalid');
-
     const errorDiv = element.parentNode.querySelector('.invalid-feedback');
     if (errorDiv) {
         errorDiv.remove();
