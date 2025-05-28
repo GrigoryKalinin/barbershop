@@ -54,6 +54,15 @@ class Master (models.Model):
     def __str__(self):
         return f'{self.name} с опытом {self.experience} лет'
     
+    def get_average_rating(self):
+        reviews = self.review_set.filter(is_published=True)
+        if reviews.exists():
+            return round(reviews.aggregate(avg_rating=models.Avg('rating'))['avg_rating'], 1)
+        return 0
+    
+    def get_reviews_count(self):
+        return self.review_set.filter(is_published=True).count()
+    
     class Meta:
         verbose_name = "Мастер"
         verbose_name_plural = "Мастера"

@@ -47,28 +47,12 @@
 
 {% block script %}
 {{ block.super }}
-
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<!-- Inputmask -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.8/jquery.inputmask.min.js"></script>
-
 <script src="{% static 'js/form_validation.js' %}"></script>
 <script src="{% static 'js/services_for_master.js' %}"></script>
 
-<script>
-    $(function() {
-        $('#id_phone').inputmask({
-            mask: "+7 (999) 999-99-99",
-            placeholder: "_",
-            clearMaskOnLostFocus: false,
-            showMaskOnHover: false,
-            oncomplete: function() {
-                // Очищаем ошибку при правильном заполнении
-                $(this).removeClass('is-invalid');
-                $(this).parent().find('.invalid-feedback').remove();
-            }
-        });
-    });
-</script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.8/jquery.inputmask.min.js"></script>
+<script src="{% static 'js/phone_mask.js' %}"></script>
+
 {% endblock script %}
 
