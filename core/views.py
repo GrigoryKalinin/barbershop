@@ -201,9 +201,7 @@ def order_create(request):
         form = OrderForm(request.POST)
 
         if form.is_valid():
-            order = form.save(commit=False)
-            order.is_published = False
-            order.save()
+            form.save()
             return HttpResponseRedirect('/thanks/?type=order')
         
         context = {

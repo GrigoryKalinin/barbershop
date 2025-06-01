@@ -1,8 +1,5 @@
-import os  
 import telegram
 import logging
-import asyncio
-from dotenv import load_dotenv
 
 logging.basicConfig(level=logging.INFO)
 

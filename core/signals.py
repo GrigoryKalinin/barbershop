@@ -1,6 +1,6 @@
-from django.db.models.signals import post_save
+from django.db.models.signals import post_save, m2m_changed
 from django.dispatch import receiver
-from .models import Review
+from .models import Review, Order
 from .tg_bot import send_tg_message
 from asyncio import run
 from dotenv import load_dotenv
@@ -26,3 +26,33 @@ def send_review_to_tg(sender, instance, created, **kwargs):
 """
         run(send_tg_message(TG_BOT, TG_ID, message))
 
+
+@receiver(m2m_changed, sender=Order.services.through)
+def send_telegram_notification(sender, instance, action, **kwargs):
+    print(f"Signal triggered: action={action}, pk_set={kwargs.get('pk_set')}")  # для отладки
+    if action == 'post_add' and kwargs.get('pk_set'):
+
+        services = [service.name for service in instance.services.all()]
+
+        if instance.appointment_data:
+            appointment_date = instance.appointment_data.strftime("%d.%m.%Y %H:%M")
+        else:
+            appointment_date = 'не указана'
+
+        url = f'http://127.0.0.1:8000/admin/core/order/{instance.id}/change/'
+        date_created = instance.date_created.strftime("%d.%m.%Y %H:%M")
+        
+        message = f"""
+*Новая запись для {instance.master.name}* 
+
+*Имя:* {instance.client_name} 
+*Телефон:* {instance.phone} 
+*Комментарий:* {instance.comment or 'не указан'}
+*Мастер:* {instance.master.name} 
+*Услуга:* {', '.join(services)}
+*Запись на:* {appointment_date}
+*Дата создания:* {date_created}
+*Ссылка на запись:* [Открыть запись]({url})
+"""
+
+        run(send_tg_message(TG_BOT, TG_ID, message))
