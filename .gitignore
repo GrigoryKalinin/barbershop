@@ -6,3 +6,4 @@ db.sqlite3
 *.jpg
 *.png
 media/
+db_dump.json
