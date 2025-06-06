@@ -5,6 +5,7 @@ from .tg_bot import send_tg_message
 from asyncio import run
 from dotenv import load_dotenv
 import os
+import sys
 
 load_dotenv()
 TG_BOT = os.getenv('TELEGRAM_TOKEN')
@@ -12,6 +13,9 @@ TG_ID = os.getenv('TELEGRAM_CHAT_ID')
 
 @receiver(post_save, sender=Review)
 def send_review_to_tg(sender, instance, created, **kwargs):
+    if 'loaddata' in sys.argv:
+        return
+
     if created:
         url = f'http://127.0.0.1:8000/admin/core/review/{instance.id}/change/'
         is_published = 'Да' if instance.is_published else 'Нет'
@@ -29,6 +33,10 @@ def send_review_to_tg(sender, instance, created, **kwargs):
 
 @receiver(m2m_changed, sender=Order.services.through)
 def send_telegram_notification(sender, instance, action, **kwargs):
+
+    if 'loaddata' in sys.argv:
+        return
+    
     print(f"Signal triggered: action={action}, pk_set={kwargs.get('pk_set')}")  # для отладки
     if action == 'post_add' and kwargs.get('pk_set'):
 

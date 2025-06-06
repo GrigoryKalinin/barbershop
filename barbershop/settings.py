@@ -28,8 +28,28 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'localhost',           # для локальной разработки
+    '127.0.0.1',          # для локальной разработки
+    '176.124.211.99',     # ваш публичный IP
+    'brutalbarbershop.ru',
+    'www.brutalbarbershop.ru',
+    'pimpcoach-django-project-244f.twc1.net'
+]
 
+# Предпочтительно использовать HTTPS
+CSRF_TRUSTED_ORIGINS = [
+    'https://brutalbarbershop.ru',
+    'https://www.brutalbarbershop.ru',
+    'http://brutalbarbershop.ru',    # добавляем HTTP
+    'http://www.brutalbarbershop.ru', # добавляем HTTP
+    'http://176.124.211.99',         # добавляем HTTP
+    'https://176.124.211.99',
+    'https://pimpcoach-django-project-244f.twc1.net',
+    'http://pimpcoach-django-project-244f.twc1.net', 
+    'https://www.pimpcoach-django-project-244f.twc1.net',
+    'http://www.pimpcoach-django-project-244f.twc1.net', 
+]
 
 # Application definition
 
@@ -108,9 +128,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'ru-ru'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Europe/Moscow'
 
 USE_I18N = True
 
