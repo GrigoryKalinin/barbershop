@@ -100,11 +100,23 @@ class ReviewForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['master'].label_from_instance = lambda obj: obj.name
+        self.fields['master'].label_from_instance = lambda obj: (
+            f"{obj.name} {self._get_rating_stars(obj)}"
+        )
 
     def clean_rating(self):
         rating = self.cleaned_data.get('rating')
         return int(rating)
+        
+    def _get_rating_stars(self, obj):
+        rating = obj.get_average_rating()
+        reviews_count = obj.get_reviews_count()
+        
+        if reviews_count == 0:
+            return "(нет отзывов)"
+            
+        stars = '⭐' * int(rating) + '☆' * (5 - int(rating))
+        return f"({stars} - отзывов: {reviews_count})"
     
 
 class OrderForm(forms.ModelForm):
@@ -176,5 +188,6 @@ class OrderForm(forms.ModelForm):
         if reviews_count == 0:
             return "(нет отзывов)"
             
-        stars = '★' * int(rating) + '☆' * (5 - int(rating))
+        stars = '⭐' * int(rating) + '☆' * (5 - int(rating))
         return f"({stars} - отзывов: {reviews_count})"
+    
