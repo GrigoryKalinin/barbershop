@@ -237,6 +237,38 @@
 
 /* Общие адаптивные стили */
 
+@media (max-width: 1199px) {
+  .about,
+  .services,
+  .masters,
+  .reviews {
+    padding: 80px 100px;
+  }
+}
+
+@media (max-width: 991px) {
+  .about,
+  .services,
+  .masters,
+  .reviews {
+    padding: 60px 50px;
+  }
+
+  .services-container,
+  .masters-container,
+  .reviews-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  h1 {
+    font-size: 56px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+}
+
 @media (max-width: 768px) {
   .about,
   .services,
@@ -278,6 +310,36 @@
   }
 }
 
+@media (max-width: 767px) {
+  .about-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .about-text {
+    text-align: center;
+  }
+
+  .about-image {
+    height: 300px;
+  }
+
+  .footer-column {
+    flex: 0 0 100%;
+    text-align: center;
+  }
+
+  .footer-column iframe {
+    width: 100%;
+    max-width: 500px;
+    height: 400px;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+}
+
 @media (max-width: 576px) {
   .about-image {
     display: none;
@@ -301,5 +363,50 @@
   .footer-column iframe {
     width: 100%;
     height: 250px;
+  }
+}
+
+@media (max-width: 575px) {
+  .about,
+  .services,
+  .masters,
+  .reviews {
+    padding: 40px 20px;
+  }
+
+  .services-container,
+  .masters-container,
+  .reviews-container {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image {
+    display: none;
+  }
+
+  .banner-content {
+    padding: 0 15px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-column iframe {
+    height: 300px;
+  }
+
+  h1 {
+    font-size: 32px;
+    letter-spacing: 3px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  p {
+    font-size: 16px;
   }
 }

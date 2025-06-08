@@ -150,3 +150,52 @@
       display: block; 
     }
   }
+
+/* Медиа-запросы */
+@media (max-width: 991px) {
+  .logo a {
+    font-size: 20px;
+  }
+
+  .nav-bar ul li {
+    margin-left: 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .nav-bar {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .logo img {
+    height: 60px;
+  }
+
+  .vertical-divider {
+    height: 40px;
+  }
+}
+
+@media (max-width: 575px) {
+  .logo img {
+    height: 50px;
+  }
+
+  .logo a {
+    font-size: 18px;
+  }
+
+  .vertical-divider {
+    height: 30px;
+  }
+
+  .mobile-nav ul li {
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+}
