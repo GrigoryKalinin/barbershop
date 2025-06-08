@@ -31,10 +31,10 @@ DEBUG = True
 ALLOWED_HOSTS = [
     'localhost',           # для локальной разработки
     '127.0.0.1',          # для локальной разработки
-    '176.124.211.99',     # ваш публичный IP
+    '45.8.97.221',        # новый публичный IP
     'brutalbarbershop.ru',
     'www.brutalbarbershop.ru',
-    'pimpcoach-django-project-244f.twc1.net'
+    'pimpcoach-django-project-2fc8.twc1.net'
 ]
 
 # Предпочтительно использовать HTTPS
@@ -43,10 +43,10 @@ CSRF_TRUSTED_ORIGINS = [
     'https://www.brutalbarbershop.ru',
     'http://brutalbarbershop.ru',    # добавляем HTTP
     'http://www.brutalbarbershop.ru', # добавляем HTTP
-    'http://176.124.211.99',         # добавляем HTTP
-    'https://176.124.211.99',
-    'https://pimpcoach-django-project-244f.twc1.net',
-    'http://pimpcoach-django-project-244f.twc1.net', 
+    'http://45.8.97.221',           # новый публичный IP HTTP
+    'https://45.8.97.221',          # новый публичный IP HTTPS
+    'https://pimpcoach-django-project-2fc8.twc1.net',  # новый поддомен
+    'http://pimpcoach-django-project-2fc8.net', 
     'https://www.pimpcoach-django-project-244f.twc1.net',
     'http://www.pimpcoach-django-project-244f.twc1.net', 
 ]
