@@ -17,7 +17,7 @@ def send_review_to_tg(sender, instance, created, **kwargs):
         return
 
     if created:
-        url = f'http://127.0.0.1:8000/admin/core/review/{instance.id}/change/'
+        url = f'http://brutalbarbershop.ru/admin/core/review/{instance.id}/change/'
         is_published = 'Да' if instance.is_published else 'Нет'
         message = f"""
 *Новый отзыв!*
@@ -47,7 +47,7 @@ def send_telegram_notification(sender, instance, action, **kwargs):
         else:
             appointment_date = 'не указана'
 
-        url = f'http://127.0.0.1:8000/admin/core/order/{instance.id}/change/'
+        url = f'http://brutalbarbershop.ru/admin/core/order/{instance.id}/change/'
         date_created = instance.date_created.strftime("%d.%m.%Y %H:%M")
         
         message = f"""
