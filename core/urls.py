@@ -1,18 +1,11 @@
-from django.contrib import admin
 from django.urls import path
-from core import views
+from users import views
+
+app_name = 'users'
 
 urlpatterns = [
-    path('', views.landing, name='landing'),
-    path('thanks/', views.thanks, name='thanks'),
-    path('orders/', views.orders_list, name='orders_list'),
-    path('orders/<int:order_id>/', views.order_detail, name='order_detail'),
-    path('services/create/', views.service_create, name='service_create'),
-    path('review/create/', views.create_review, name='create_review'),
-    path('master/<int:master_id>/', views.master_detail, name='master_detail'),
-    path('api/master-info/', views.get_master_info, name='get_master_info'),
-    path('order/create/', views.order_create, name='order_create'),
-    path('api/services/<int:master_id>/', views.get_services_by_master, name='get_services_by_master'),
-
+    path('register/', views.UserRegisterView.as_view(), name='register'),
+    path('login/', views.UserLoginView.as_view(), name='login'),
+    path('logout/', views.UserLogoutView.as_view(), name='logout'),
 ]
 

@@ -22,6 +22,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('core.urls')),
+    path('users/', include('users.urls',  namespace='users')),
 ]
 
 # Добавляем обслуживание медиафайлов только в режиме разработки
