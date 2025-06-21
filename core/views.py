@@ -1,46 +1,47 @@
-from calendar import c
-from re import search
+from doctest import master
 from django.shortcuts import redirect, render
 from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
 from django.template.defaulttags import comment
-from .data import *
 from django.contrib.auth.decorators import login_required
-from .models import Master, Review, Service, Order
 from django.shortcuts import get_object_or_404
 from django.db.models import Q
+from django.views.generic import TemplateView
 from .forms import ServiceForm, OrderForm, ReviewForm
+from .data import *
+from .models import Master, Review, Service, Order
 
 # Create your views here.
-def landing(request):
-    services = Service.objects.all()
-    masters = Master.objects.filter(is_active=True)
-    reviews = Review.objects.filter(is_published=True)
 
-    context = {
-        'title': 'Бруталь',
-        'services': services,
-        'masters': masters,
-        'reviews': reviews,
-    }
-    return render(request, 'core/landing.html', context)
+class LandingPageView(TemplateView):
+    template_name = 'core/landing.html'
 
-def thanks(request):
-    thanks_type = request.GET.get('type', 'default')
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Бруталь'
+        context['services'] = Service.objects.all()
+        context['masters'] = Master.objects.filter(is_active=True)
+        context['reviews'] = Review.objects.filter(is_published=True)
+        return context
 
-    if thanks_type == 'review':
-        title = 'Отзыв принят'
-        message = "Мы будем рады Вас видеть снова!"
+class ThanksView(TemplateView):
+    template_name = 'core/thanks.html'
 
-    else:
-        title = 'Заявка принята'
-        message = "Мы свяжемся с Вами в ближайшее время!"
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        
+        thanks_type = self.request.GET.get('type', 'default')
 
-    context = {
-        'title': title,
-        'message': message,
-    }
+        if thanks_type == 'review':
+            context['title'] = 'Отзыв принят'
+            context['message'] = "Мы будем рады Вас видеть снова!"
+        elif thanks_type == 'order':
+            context['title'] = 'Заявка принята'
+            context['message'] = "Мы свяжемся с Вами в ближайшее время!"
+        else:
+            context['title'] = 'Спасибо!'
+            context['message'] = "Благодорим Вас, что выбрали наш сервис!"
 
-    return render(request, 'core/thanks.html', context)
+        return context
 
 @login_required
 def orders_list(request):  
