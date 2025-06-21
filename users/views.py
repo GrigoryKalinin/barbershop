@@ -1,8 +1,7 @@
-from urllib import response
 from django.views.generic.edit import CreateView
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import reverse_lazy
-from django.shortcuts import redirect
+from django.shortcuts import redirect, render
 from django.contrib.auth import login
 from django.contrib import messages
 from .forms import UserRegisterForm, UserLoginForm
@@ -61,5 +60,5 @@ class UserLogoutView(LogoutView):
             messages.success(request, 'Вы вышли из системы.')
         return super().dispatch(request, *args, **kwargs)
     
-
-
+def profile_detail(request, pk):
+    return render(request, 'users/profile_detail.html', {'pk': pk})

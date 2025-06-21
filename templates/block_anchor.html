@@ -18,8 +18,19 @@
     <li><a href="#review">Отзывы</a></li>
     <li><a href={% url 'order_create'%}>Запись</a></li>
     <li><a href="#contact">Контакты</a></li>
+    <li>{% if user.is_authenticated %}
+      <form action="{% url 'users:logout' %}" method="post" class="logout-form">
+        {% csrf_token %}
+        <button>Выйти</button>
+      </form>
+    {% else %}
+      <form action="{% url 'users:login' %}" method="get" class="login-form">
+        <button>Войти</button>
+      </form>
+    {% endif %}</li>
   </ul>
 </nav>
+
 <div class="mobile-menu">
   <span></span>
   <span></span>
@@ -35,6 +46,16 @@
     <li><a href="#review">Отзывы</a></li>
     <li><a href={% url 'order_create'%}>Запись</a></li>
     <li><a href="#contact">Контакты</a></li>
+    <li>{% if user.is_authenticated %}
+      <form action="{% url 'users:logout' %}" method="post" class="logout-form">
+        {% csrf_token %}
+        <button>Выйти</button>
+      </form>
+    {% else %}
+      <form action="{% url 'users:login' %}" method="get" class="login-form">
+        <button>Войти</button>
+      </form>
+    {% endif %}</li>
   </ul>
 </nav>
 <script src="{% static 'js/block_anchor.js' %}"></script>

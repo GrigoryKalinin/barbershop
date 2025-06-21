@@ -40,6 +40,36 @@
   position: relative;
 }
 
+.nav-bar ul li button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-transform: uppercase;
+  font-size: 16px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  position: relative;
+  text-decoration: none; /* Убираем стандартное оформление кнопки */
+  padding: 0; /* Убираем внутренние отступы */
+}
+
+/* Подчеркивание при наведении */
+.nav-bar ul li button::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--light-text);
+  transition: width 0.3s ease-in-out;
+}
+
+.nav-bar ul li button:hover::after {
+  width: 100%;
+}
+
 /* подчеркивание ссылок */
 .nav-bar ul li a::after {
   content: '';
@@ -139,6 +169,21 @@
   text-transform: uppercase;
   font-size: 18px;
   letter-spacing: 1px;
+}
+
+.mobile-nav ul li form button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-transform: uppercase;
+  font-size: 18px; /* Размер текста, как у ссылок */
+  letter-spacing: 1px;
+  cursor: pointer;
+  position: relative;
+  text-decoration: none; /* Убираем стандартное оформление кнопки */
+  padding: 0; /* Убираем внутренние отступы */
+  margin: 0; /* Убираем внешние отступы */
 }
 /* Медиа-запрос для мобильных устройств */
 @media (max-width: 768px) {
