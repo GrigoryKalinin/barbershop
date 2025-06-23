@@ -1,11 +1,13 @@
-from doctest import master
 from django.shortcuts import redirect, render
 from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
 from django.template.defaulttags import comment
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
-from django.db.models import Q
-from django.views.generic import TemplateView
+from django.db.models import Q, Prefetch, F
+from django.views.generic import TemplateView, ListView, DetailView
+from django.contrib.auth.mixins import UserPassesTestMixin
+from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin  
 from .forms import ServiceForm, OrderForm, ReviewForm
 from .data import *
 from .models import Master, Review, Service, Order
@@ -42,20 +44,34 @@ class ThanksView(TemplateView):
             context['message'] = "Благодорим Вас, что выбрали наш сервис!"
 
         return context
+    
+class StaffRequiredMixin(UserPassesTestMixin):
+    """
+    Миксин для проверки, является ли пользователь сотрудником (is_staff).
+    Если проверка не пройдена, пользователь перенаправляется на главную страницу
+    с сообщением об ошибке.
+    """
 
-@login_required
-def orders_list(request):  
-    if request.method == 'GET':
+    def test_func(self):
+        """Проверяет, аутентифицирован ли пользователь и является ли сотрудником."""
+        return self.request.user.is_authenticated and self.request.user.is_staff
 
-        all_orders = (
-            Order.objects.select_related('master').prefetch_related('services').all()
-        )
+    def handle_no_permission(self):
+        """Обрабатывает отсутствие прав доступа, показывая сообщение об ошибке."""
+        messages.error(self.request, "У вас нет доступа к этому разделу.")
+        return redirect("landing")
 
-        search_query = request.GET.get('search', None)
+class OrderListView(StaffRequiredMixin, ListView):
+    template_name = 'core/orders_list.html'
+    model = Order
+    context_object_name = 'orders'
+
+    def get_queryset(self):
+        queryset = Order.objects.select_related('master').prefetch_related('services').all()
+        search_query = self.request.GET.get('search', None)
 
         if search_query:
-            check_boxes = request.GET.getlist('search_in')
-
+            check_boxes = self.request.GET.getlist('search_in')
             filters = Q()
 
             if 'phone' in check_boxes:
@@ -63,27 +79,28 @@ def orders_list(request):
 
             if 'name' in check_boxes:
                 filters |= Q(client_name__icontains=search_query)
-
+            
             if 'comment' in check_boxes:
                 filters |= Q(comment__icontains=search_query)
-
+            
             if filters:
-                all_orders = all_orders.filter(filters)
+                queryset = queryset.filter(filters)
 
-        context = {
-        "title": "Заказы",
-        "orders": all_orders,
-        }
+        return queryset
+        
+class OrderDetailView(LoginRequiredMixin, StaffRequiredMixin, DetailView):
+    model = Order
+    template_name = 'core/order_detail.html'
+    pk_url_kwarg = 'order_id'
 
-        return render(request, "core/orders_list.html", context)
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return redirect('users:login')
 
-@login_required
-def order_detail(request, order_id: int):
-    order = get_object_or_404(Order, id=order_id)
-
-    context = {"title": f"Заказ №{order_id}", "order": order}
-
-    return render(request, "core/order_detail.html", context)
+        if not request.user.is_staff:
+            messages.error(request, "У вас нет доступа к этой странице.")
+            return redirect("landing")
+        return super().dispatch(request, *args, **kwargs)
 
 @login_required
 def service_create(request):
@@ -153,6 +170,35 @@ def create_review(request):
             'button_text': 'Отправить',
         }
         return render(request, 'core/review_form.html', context)
+
+class MasterDetailView(DetailView):
+    model = Master
+    template_name = 'core/master_detail.html'
+    context_object_name = 'master'
+    pk_url_kwarg = 'master_id'
+
+    def get_queryset(self):
+        return Master.objects.prefetch_related(
+            'services', 
+            Prefetch('review_set', queryset=Review.objects.filter(is_published=True).order_by('-create_at'))
+        )
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        
+        # Получаем отзывы мастера (опубликованные, отсортированные по дате создания)
+        master_reviews = Review.objects.filter(
+            master=self.object, 
+            is_published=True
+        ).order_by('-create_at')
+        
+        context['master_reviews'] = master_reviews
+        context['reviews'] = master_reviews  # оставляем для обратной совместимости
+        context['services'] = self.object.services.all()
+        context['title'] = f"Мастер {self.object.name}"  # используем name вместо first_name + last_name
+        
+        return context
+        
 
 def master_detail(request, master_id):
     master = get_object_or_404(Master, id=master_id)
