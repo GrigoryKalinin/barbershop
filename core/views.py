@@ -198,20 +198,6 @@ class MasterDetailView(DetailView):
         context['title'] = f"Мастер {self.object.name}"  # используем name вместо first_name + last_name
         
         return context
-        
-
-def master_detail(request, master_id):
-    master = get_object_or_404(Master, id=master_id)
-
-    master_reviews = Review.objects.filter(master=master, is_published=True).order_by('-create_at')
-
-    context = {
-        "title": f"Мастер {master.name}",
-        "master": master,
-        'master_reviews': master_reviews,
-    }
-
-    return render(request, "core/master_detail.html", context)
 
 def get_master_info(request):
     if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
@@ -229,6 +215,14 @@ def get_master_info(request):
                 return JsonResponse({'success': False, 'error': 'Мастер не найден'})
         return JsonResponse({'success': False, 'error': 'Не указан ID мастера'})
     return JsonResponse({'success': False, 'error': 'Недопустимый запрос'})
+
+
+class ServicesListView(StaffRequiredMixin, ListView):
+    model = Service
+    template_name = 'core/services_list.html'
+    context_object_name = 'services'
+    ordering = ['-price']
+
 
 def order_create(request):
     if request.method == 'GET':

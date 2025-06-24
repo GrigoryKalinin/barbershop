@@ -12,5 +12,6 @@ urlpatterns = [
     path('api/master-info/', views.get_master_info, name='get_master_info'),
     path('order/create/', views.order_create, name='order_create'),
     path('api/services/<int:master_id>/', views.get_services_by_master, name='get_services_by_master'),
+    path('services/', views.ServicesListView.as_view(), name='services_list'),
 ]
 
