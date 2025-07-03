@@ -117,38 +117,34 @@ class ServiceCreateView(StaffRequiredMixin, CreateView):
         return super().form_invalid(form)
         
 
+class ReviewCreateView(CreateView):
+    model = Review
+    form_class = ReviewForm
+    template_name = 'core/review_form.html'
+
+    def get_success_url(self):
+        return '/thanks/?type=review'
     
-def create_review(request):
-    if request.method == 'GET':
-        master_id = request.GET.get('master_id')
+    def get_initial(self):
+        initial = super().get_initial()
+        master_id = self.request.GET.get('master_id')
         if master_id:
-            form = ReviewForm(initial={'master': master_id})
-        else:
-            form = ReviewForm()
-            
-        context = {
-            'title': 'Оставить отзыв',
-            'form': form,
-            'button_text': 'Отправить',
-        }
-        return render(request, 'core/review_form.html', context)
+            initial['master'] = master_id
+        return initial
     
-    elif request.method == 'POST':
-        form = ReviewForm(request.POST, request.FILES)
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Оставить отзыв'
+        context['button_text'] = 'Отправить'
+        return context
+    
+    def form_valid(self, form):
+        review = form.save(commit=False)
+        review.is_published = False
+        review.save()
+        messages.success(self.request, "Отзыв успешно отправлен! Он будет опубликован после проверки модератором")
+        return super().form_valid(form)
 
-        if form.is_valid():
-            review = form.save(commit=False)
-            review.is_published = False
-            review.save()
-
-            return HttpResponseRedirect('/thanks/?type=review')
-        
-        context = {
-            'title': 'Оставить отзыв',
-            'form': form,
-            'button_text': 'Отправить',
-        }
-        return render(request, 'core/review_form.html', context)
 
 class MasterDetailView(DetailView):
     model = Master
@@ -203,35 +199,30 @@ class ServicesListView(StaffRequiredMixin, ListView):
     ordering = ['-price']
 
 
+class OrderCreateView(CreateView):
+    model = Order
+    form_class = OrderForm
+    template_name = 'core/order_form.html'
 
+    def get_success_url(self):
+        return '/thanks/?type=order'
 
-def order_create(request):
-    if request.method == 'GET':
-        master_id = request.GET.get('master_id')
+    def get_initial(self):
+        initial = super().get_initial()
+        master_id = self.request.GET.get('master_id')
         if master_id:
-            form = OrderForm(initial={'master': master_id})
-        else:
-            form = OrderForm()
-        context = {
-            'title': 'Записаться',
-            'form': form,
-            'button_text': 'Записаться',
-        }
-        return render(request, 'core/order_form.html', context)
-    
-    elif request.method == 'POST':
-        form = OrderForm(request.POST)
+            initial['master'] = master_id
+        return initial
 
-        if form.is_valid():
-            form.save()
-            return HttpResponseRedirect('/thanks/?type=order')
-        
-        context = {
-            'title': 'Записаться',
-            'form': form,
-            'button_text': 'Записаться',
-        }
-        return render(request, 'core/order_form.html', context)
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Записаться'
+        context['button_text'] = 'Записаться'
+        return context
+
+    def form_valid(self, form):
+        messages.success(self.request, "Заказ успешно создан!")
+        return super().form_valid(form)
     
 
 def get_services_by_master(request, master_id):

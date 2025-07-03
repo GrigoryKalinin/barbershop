@@ -3,7 +3,7 @@
 *.pyc
 .env
 db.sqlite3
-# *.jpg
-# *.png
-# media/
-# db_dump.json
+*.jpg
+*.png
+media/
+db_dump.json
