@@ -7,7 +7,8 @@ from django.urls import reverse_lazy
 from django.views.generic import TemplateView, ListView, DetailView, CreateView
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.contrib import messages
-from django.contrib.auth.mixins import LoginRequiredMixin  
+from django.contrib.auth.mixins import LoginRequiredMixin 
+from django.views import View 
 from .forms import ServiceForm, OrderForm, ReviewForm
 from .data import *
 from .models import Master, Review, Service, Order
@@ -174,23 +175,28 @@ class MasterDetailView(DetailView):
         
         return context
 
-def get_master_info(request):
-    if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-        master_id = request.GET.get('master_id')
-        if master_id:
-            try:
-                master = Master.objects.get(pk=master_id)
-                master_data = {
-                    'id': master.id,
-                    'experience': master.experience,
-                    'services': list(master.services.values('id', 'name', 'price')),
-                }
-                return JsonResponse({'success': True, 'master': master_data})
-            except Master.DoesNotExist:
-                return JsonResponse({'success': False, 'error': 'Мастер не найден'})
-        return JsonResponse({'success': False, 'error': 'Не указан ID мастера'})
-    return JsonResponse({'success': False, 'error': 'Недопустимый запрос'})
+class MastersServicesAjaxView(View):
 
+    def get_services_json_response(self, master_id):
+        try:
+            master = Master.objects.get(pk=master_id)
+            master_data = {
+                'id': master.id,
+                'experience': master.experience,
+                'services': list(master.services.values('id', 'name', 'price')),
+            }
+            return JsonResponse({'success': True, 'master': master_data})
+        except Master.DoesNotExist:
+            return JsonResponse({'success': False, 'error': 'Мастер не найден'})
+    
+    def get(self, request, *args, **kwargs):
+        if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+            master_id = request.GET.get('master_id')
+            if master_id:
+                return self.get_services_json_response(master_id)
+            return JsonResponse({'success': False, 'error': 'Не указан ID мастера'})
+        return JsonResponse({'success': False, 'error': 'Недопустимый запрос'})
+    
 
 class ServicesListView(StaffRequiredMixin, ListView):
     model = Service
@@ -225,12 +231,16 @@ class OrderCreateView(CreateView):
         return super().form_valid(form)
     
 
-def get_services_by_master(request, master_id):
-    if request.method == 'GET':
-        try:
-            services = Service.objects.filter(masters__id=master_id).values('id', 'name', 'price', 'duration')
-            return JsonResponse(list(services), safe=False)
-        except Exception as e:
-            return JsonResponse({'error': str(e)}, status=400)
-    return JsonResponse({'error': 'Invalid request method'}, status=405)
+class MasterInfoAjaxView(View):
+
+    def get(self, request, master_id, *args, **kwargs):
+        if request.method == 'GET':
+            try:
+                services = Service.objects.filter(masters__id=master_id).values('id', 'name', 'price', 'duration')
+                return JsonResponse(list(services), safe=False)
+            except Exception as e:
+                return JsonResponse({'error': str(e)}, status=400)
+        return JsonResponse({'error': 'Invalid request method'}, status=405)
+
+
 

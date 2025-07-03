@@ -9,9 +9,9 @@ urlpatterns = [
     path('services/create/', views.ServiceCreateView.as_view(), name='service_create'),
     path('review/create/', views.ReviewCreateView.as_view(), name='create_review'),
     path('master/<int:master_id>/', views.MasterDetailView.as_view(), name='master_detail'),
-    path('api/master-info/', views.get_master_info, name='get_master_info'),
+    path('api/master-info/', views.MastersServicesAjaxView.as_view(), name='get_master_info'),
     path('order/create/', views.OrderCreateView.as_view(), name='order_create'),
-    path('api/services/<int:master_id>/', views.get_services_by_master, name='get_services_by_master'),
+    path('api/services/<int:master_id>/', views.MasterInfoAjaxView.as_view(), name='get_services_by_master'),
     path('services/', views.ServicesListView.as_view(), name='services_list'),
 ]
 
