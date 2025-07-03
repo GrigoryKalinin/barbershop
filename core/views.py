@@ -1,10 +1,10 @@
 from django.shortcuts import redirect, render
 from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
-from django.template.defaulttags import comment
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
 from django.db.models import Q, Prefetch, F
-from django.views.generic import TemplateView, ListView, DetailView
+from django.urls import reverse_lazy
+from django.views.generic import TemplateView, ListView, DetailView, CreateView
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin  
@@ -102,42 +102,21 @@ class OrderDetailView(LoginRequiredMixin, StaffRequiredMixin, DetailView):
             return redirect("landing")
         return super().dispatch(request, *args, **kwargs)
 
-@login_required
-def service_create(request):
-    if request.method == "GET":
-        form = ServiceForm()
-        context = {
-            "title": "Создание услуги",
-            "form": form,
-        }
-        return render(request, "core/service_create.html", context)
+class ServiceCreateView(StaffRequiredMixin, CreateView):
+    model = Service
+    form_class = ServiceForm
+    template_name = 'core/service_create.html'
+    success_url = reverse_lazy('services_list')
 
-    elif request.method == "POST":
-        form = ServiceForm(request.POST)
-
-        # Если форма валидна:
-        if form.is_valid():
-            # Получаем данные из формы
-            name = form.cleaned_data.get("name")
-            description = form.cleaned_data.get("description")
-            price = form.cleaned_data.get("price")
-
-            # Создаем новую услугу
-            Service.objects.create(
-                name=name,
-                description=description,
-                price=price,
-            )
-
-            return HttpResponse(
-                f"Услуга {name} успешно создана!"
-            )
+    def form_valid(self, form):
+        messages.success(self.request, "Услуга успешно создана!")
+        return super().form_valid(form)
+    
+    def form_invalid(self, form):
+        messages.error(self.request, "Ошибка при создании услуги.")
+        return super().form_invalid(form)
         
-        context = {
-            "title": "Создание услуги",
-            "form": form,
-        }
-        return render(request, "core/service_create.html", context)
+
     
 def create_review(request):
     if request.method == 'GET':
@@ -222,6 +201,8 @@ class ServicesListView(StaffRequiredMixin, ListView):
     template_name = 'core/services_list.html'
     context_object_name = 'services'
     ordering = ['-price']
+
+
 
 
 def order_create(request):

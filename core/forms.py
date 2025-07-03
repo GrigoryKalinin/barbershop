@@ -1,29 +1,59 @@
 from django import forms
-from core.models import Review, Master, Order
+from core.models import Review, Master, Order, Service
 
+class ServiceForm(forms.ModelForm):
+    class Meta:
+        model = Service
+        fields = ['name', 'description', 'price', 'duration', 'is_popular', 'image']
+        widgets = {
+            'name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Введите название услуги',
+                'id': 'id_name'
+            }),
+            'description': forms.Textarea(attrs={
+                'class': 'form-control',
+                'placeholder': 'Введите описание услуги',
+                'rows': 4,
+                'id': 'id_description'
+            }),
+            'price': forms.NumberInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Введите цену в рублях',
+                'min': '1',
+                'step': '0.01',
+                'id': 'id_price'
+            }),
+            'duration': forms.NumberInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Продолжительность в минутах',
+                'min': '1',
+                'id': 'id_duration'
+            }),
+            'is_popular': forms.CheckboxInput(attrs={
+                'class': 'form-check-input',
+                'id': 'id_is_popular'
+            }),
+            'image': forms.FileInput(attrs={
+                'class': 'form-control',
+                'accept': 'image/*',
+                'id': 'id_image'
+            })
+        }
+        labels = {
+            'name': 'Название услуги',
+            'description': 'Описание услуги',
+            'price': 'Цена (руб.)',
+            'duration': 'Продолжительность (мин.)',
+            'is_popular': 'Популярная услуга',
+            'image': 'Изображение услуги'
+        }
+        help_texts = {
+            'duration': 'Укажите продолжительность услуги в минутах',
+            'is_popular': 'Отметьте, если услуга популярная',
+            'image': 'Загрузите изображение для услуги (необязательно)'
+        }
 
-class ServiceForm(forms.Form):
-    name = forms.CharField(
-        max_length=150,
-        label="Название услуги",
-        widget=forms.TextInput(
-            attrs={"placeholder": "Введите название услуги", "class": "form-control"}
-        ),
-    )
-    description = forms.CharField(
-        widget=forms.Textarea(
-            attrs={"placeholder": "Введите описание услуги", "class": "form-control"}
-        ),
-        label="Описание услуги",
-    )
-    price = forms.IntegerField(
-        min_value=1,
-        max_value=5000,
-        label="Цена услуги",
-        widget=forms.NumberInput(
-            attrs={"placeholder": "Введите цену услуги", "class": "form-control"}
-        ),
-    )
 
 class ReviewForm(forms.ModelForm):
 
