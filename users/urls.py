@@ -11,5 +11,8 @@ urlpatterns = [
     path('password/change/', views.UserPasswordChangeView.as_view(), name='password_change'),
     path('profile/edit/', views.UserProfileUpdateView.as_view(), name='profile_edit'),
     path('password_reset/', views.CustumPasswordResetView.as_view(), name='password_reset'),
+    path('password-reset/done/', views.CustomPasswordResetDoneView.as_view(), name='password_reset_done'),
+    path('reset/<uidb64>/<token>/', views.CustomPasswordResetConfirmView.as_view(), name='password_reset_confirm'),
+    path('reset/done/', views.CustomPasswordResetCompleteView.as_view(), name='password_reset_complete'),
 ]
 
