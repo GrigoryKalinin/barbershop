@@ -27,6 +27,7 @@
 .nav-bar ul {
   list-style: none;
   display: flex;
+  align-items: center; /* Выравнивание элементов списка по центру */
 }
 
 .nav-bar ul li {

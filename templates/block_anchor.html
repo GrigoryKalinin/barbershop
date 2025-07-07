@@ -19,6 +19,19 @@
     <li><a href={% url 'order_create'%}>Запись</a></li>
     <li><a href="#contact">Контакты</a></li>
     <li>{% if user.is_authenticated %}
+      {% if user.is_staff %}
+        <form action="{% url 'admin:index' %}" method="get" class="admin-form">
+          <button type="submit" title="Админпанель">
+            <i class="bi bi-person-check-fill"></i> Админ
+          </button>
+        </form>
+      {% else %}
+        <form action="{% url 'users:profile_detail' pk=user.pk %}" method="get" class="profile-form">
+          <button type="submit" title="Личный кабинет">
+            <i class="bi bi-person-circle"></i> {{ user.username|capfirst }} (Профиль)
+          </button>
+        </form>
+      {% endif %}
       <form action="{% url 'users:logout' %}" method="post" class="logout-form">
         {% csrf_token %}
         <button>Выйти</button>
@@ -47,6 +60,19 @@
     <li><a href={% url 'order_create'%}>Запись</a></li>
     <li><a href="#contact">Контакты</a></li>
     <li>{% if user.is_authenticated %}
+      {% if user.is_staff %}
+        <form action="{% url 'admin:index' %}" method="get" class="admin-form">
+          <button type="submit" title="Админпанель">
+            <i class="bi bi-person-check-fill"></i> Админ
+          </button>
+        </form>
+      {% else %}
+        <form action="{% url 'users:profile_detail' pk=user.pk %}" method="get" class="profile-form">
+          <button type="submit" title="Личный кабинет">
+            <i class="bi bi-person-circle"></i> {{ user.username|capfirst }} (Профиль)
+          </button>
+        </form>
+      {% endif %}
       <form action="{% url 'users:logout' %}" method="post" class="logout-form">
         {% csrf_token %}
         <button>Выйти</button>

@@ -62,7 +62,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_extensions',
     'core',
-    'users',
+    'users.apps.UsersConfig',
 ]
 
 MIDDLEWARE = [
@@ -131,7 +131,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'ru-ru'
 
-TIME_ZONE = 'Europe/Moscow'
+TIME_ZONE = 'Asia/Almaty'
 
 USE_I18N = True
 
@@ -163,3 +163,30 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # URL для доступа к медиафайлам
 MEDIA_URL = '/media/'
+
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False
+
+# Время жизни куки в секундах (2 недели)
+SESSION_COOKIE_AGE = 1209600 
+
+AUTH_USER_MODEL = "users.User"
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+# Яндекс
+# EMAIL_HOST = 'smtp.yandex.ru'
+# EMAIL_PORT = 465
+# EMAIL_HOST_USER = 'kaliningrigory@yandex.ru'
+# EMAIL_HOST_PASSWORD = os.getenv("YANDEX_MAIL_HOST_PASSWORD")
+# EMAIL_USE_SSL = True
+# DEFAULT_FROM_EMAIL = 'kaliningrigory@yandex.ru'
+# SERVER_EMAIL = 'kaliningrigory@yandex.ru'
+# EMAIL_ADMIN = 'kaliningrigory@yandex.ru'
+
+# Мэил
+EMAIL_HOST = 'smtp.mail.ru'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'grigorykalinin@mail.ru'
+EMAIL_HOST_PASSWORD = os.getenv("MAIL_HOST_PASSWORD")
+DEFAULT_FROM_EMAIL = 'grigorykalinin@mail.ru'
+SERVER_EMAIL = 'grigorykalinin@mail.ru'
